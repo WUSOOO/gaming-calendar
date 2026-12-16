@@ -486,10 +486,10 @@ function render(){dyeTick();
   if(S.ch)drawOpts();
 }
 
-let q={stat:'내공',rep:'day',days:[],n:2,df:2};
+let q={stat:'내공',rep:'once',days:[],n:2,df:2};
 let editId=null;
 function setEditUI(on){fh.hidden=!on;fsub.textContent=on?'저장':'추가';f.classList.toggle('editing',on)}
-function resetForm(){editId=null;ti.value='';q={stat:(S.ch&&S.ch.main)||'내공',rep:'day',days:[],n:2,df:2};setEditUI(false);render()}
+function resetForm(){editId=null;ti.value='';q={stat:(S.ch&&S.ch.main)||'내공',rep:'once',days:[],n:2,df:2};setEditUI(false);render()}
 function startEdit(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;
   const r=t.rep||{k:'day'};
@@ -505,22 +505,24 @@ function schedText(){
   if(q.rep==='any')return '날짜 없이 쌓아두는 할 일 · 완료한 날에 기록돼요';
   return st+'부터 '+repText({created:base,rep:{k:q.rep,days:q.days,n:q.n}});
 }
-function drawOpts(){
-  const R=[['once','한 번만'],['any','기한 없음'],['day','매일'],['week','매주 (요일 선택)'],['every','며칠마다'],['month','매월']],DF=[[1,'쉬움'],[2,'보통'],[3,'어려움']];
+function subHtml(){
   let sub='';
   if(q.rep==='week')sub='<div class="wdays" role="group" aria-label="요일">'+WD.map((w,i)=>`<button type="button" class="${q.days.includes(i)?'on':''}" data-wd="${i}" aria-pressed="${q.days.includes(i)}">${w}</button>`).join('')+'</div>';
   if(q.rep==='every')sub=`<div class="stepper"><button type="button" data-nn="-1" aria-label="간격 줄이기">−</button><span><b>${q.n}</b>일마다</span><button type="button" data-nn="1" aria-label="간격 늘리기">+</button></div>`;
+  return sub+`<div class="hint">${schedText()}<br>완료할 때마다 캐릭터·${q.stat} 경험치 +${fmt(xpOf(q.df,q.stat))}</div>`;
+}
+function drawOpts(){
+  const R=[['once','한 번만'],['any','기한 없음'],['day','매일'],['week','매주 (요일 선택)'],['every','며칠마다'],['month','매월']],DF=[[1,'쉬움'],[2,'보통'],[3,'어려움']];
   qopts.innerHTML='<div class="statgrid" role="group" aria-label="스탯">'+STATS.map(k=>`<button type="button" class="pill${q.stat===k?' on':''}" style="--c:${SC[k]}" data-st="${k}" aria-pressed="${q.stat===k}">${k}</button>`).join('')+'</div>'
    +'<div class="pair"><label>반복<select id="qrep">'+R.map(([v,l])=>`<option value="${v}"${q.rep===v?' selected':''}>${l}</option>`).join('')+'</select></label>'
-   +'<label>난이도<select id="qdf">'+DF.map(([v,l])=>`<option value="${v}"${q.df===v?' selected':''}>${l}</option>`).join('')+'</select></label></div>'+sub
-   +`<div class="hint">${schedText()}<br>완료할 때마다 캐릭터·${q.stat} 경험치 +${fmt(xpOf(q.df,q.stat))}</div>`;
+   +'<label>난이도<select id="qdf">'+DF.map(([v,l])=>`<option value="${v}"${q.df===v?' selected':''}>${l}</option>`).join('')+'</select></label></div><div id="qsub">'+subHtml()+'</div>';
 }
 qopts.onchange=e=>{
   const id=e.target.id;
   if(id==='qrep'){q.rep=e.target.value;if(q.rep==='week'&&!q.days.length)q.days=[wdOf(sel)]}
   else if(id==='qdf')q.df=+e.target.value;
   else return;
-  drawOpts();document.getElementById(id).focus();
+  qsub.innerHTML=subHtml(); // 선택 칸은 다시 그리지 않아요 (iOS에서 선택창이 다시 열렸다 닫히는 문제)
 };
 qopts.onclick=e=>{
   if(e.target.closest('select'))return;
