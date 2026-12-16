@@ -134,8 +134,8 @@ dialog h2{font-size:20px;text-align:center}
 .empty{color:var(--mute);padding:16px 4px}
 
 /* 퀘스트 추가 */
-#f{margin-top:16px;padding-top:14px;border-top:2px solid var(--line);display:grid;gap:10px}
-.addrow{display:grid;grid-template-columns:1fr auto;gap:8px}
+#f{margin-top:16px;padding-top:14px;border-top:2px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.addrow input{min-width:0}.addrow button{white-space:nowrap}
 .add{background:var(--sel);border-color:var(--sel);color:#fff}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .pill{--c:#888;border-radius:999px;padding:3px 12px;font-size:14px;border-color:color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent);color:color-mix(in srgb,var(--c) 60%,var(--text))}
@@ -145,11 +145,11 @@ dialog h2{font-size:20px;text-align:center}
 .seg2 button{border:0;border-radius:0;padding:5px 12px;font-size:14px;background:transparent}
 .seg2 button.on{background:var(--sel);color:#fff}
 .hint{font-size:13px;color:var(--mute);line-height:1.5}
-#qopts{display:grid;gap:12px}
+#qopts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .statgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .statgrid .pill{padding:6px 0;text-align:center;border-radius:10px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pair label{display:grid;gap:4px;font-size:12px;color:var(--mute)}.pair select{width:100%;font-size:15px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.pair label{min-width:0}
+.pair label{display:grid;gap:4px;font-size:12px;color:var(--mute)}.pair select{width:100%;min-width:0;font-size:15px}
 .wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.wdays button{height:38px;padding:0;border-radius:10px;font-size:14px}
 .wdays button.on{background:var(--sel);border-color:var(--sel);color:#fff}
 .stepper{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;text-align:center}.stepper button{height:38px;padding:0;border-radius:10px}.stepper b{font-weight:400;font-size:20px;margin-right:4px}
