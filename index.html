@@ -134,7 +134,9 @@ dialog h2{font-size:20px;text-align:center}
 .empty{color:var(--mute);padding:16px 4px}
 
 /* 퀘스트 추가 */
-#f{margin-top:16px;padding-top:14px;border-top:2px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#qdlg{width:min(94vw,440px);max-height:92vh;overflow:auto}
+.addq{width:100%;margin:12px 0 4px;padding:11px;border:2px dashed var(--sel);border-radius:12px;background:transparent;color:var(--sel);font-size:16px}.addq:hover{background:color-mix(in srgb,var(--sel) 12%,transparent)}
+#f{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 .addrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.addrow input{min-width:0}.addrow button{white-space:nowrap}
 .add{background:var(--sel);border-color:var(--sel);color:#fff}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -203,15 +205,8 @@ button:disabled,.add:disabled{background:#6b7088;border-color:#6b7088;color:#c4c
   <section class="panel quests" aria-label="퀘스트">
     <div class="dayhead" id="dh"></div>
     <div class="prog" id="prog"></div><div class="skc" id="skc"></div>
+    <button type="button" class="addq" id="addq">＋ 새 퀘스트 추가</button>
     <div id="list"></div>
-    <form id="f">
-      <div class="fhead" id="fh" hidden><h3>퀘스트 수정</h3><button type="button" id="fcancel">취소</button></div>
-      <div class="addrow">
-        <input id="ti" placeholder="새 퀘스트 이름" maxlength="60" required aria-label="퀘스트 이름">
-        <button class="add" id="fsub">추가</button>
-      </div>
-      <div id="qopts"></div>
-    </form>
   </section>
 
   <section class="panel statcard" aria-label="스탯">
@@ -222,6 +217,16 @@ button:disabled,.add:disabled{background:#6b7088;border-color:#6b7088;color:#c4c
 </div>
 
 <div id="create" hidden><div class="cbox"><h1>캐릭터 만들기</h1><input id="cn" placeholder="캐릭터 이름 (1~12자)" maxlength="12" aria-label="캐릭터 이름" autocomplete="off"><p class="sub">모험을 시작할 캐릭터를 골라 주세요.</p><div id="cav"></div><div id="copts"></div><button class="add" id="cgo">모험 시작</button><div class="cerr" id="cerr" role="alert"></div></div></div>
+<dialog id="qdlg" aria-labelledby="qdt">
+  <form id="f">
+    <div class="fhead"><h3 id="qdt">새 퀘스트</h3><button type="button" id="fcancel">취소</button></div>
+    <div class="addrow">
+      <input id="ti" placeholder="퀘스트 이름" maxlength="60" required aria-label="퀘스트 이름">
+      <button class="add" id="fsub">추가</button>
+    </div>
+    <div id="qopts"></div>
+  </form>
+</dialog>
 <dialog id="edlg" aria-labelledby="edt">
   <h2 id="edt">캐릭터 수정</h2>
   <input id="ename" placeholder="캐릭터 이름 (1~12자)" maxlength="12" aria-label="캐릭터 이름" autocomplete="off">
@@ -483,22 +488,25 @@ function render(){dyeTick();
    skc.innerHTML=sel===todayIso&&(sb>0||dn0)?`<b>🔥 연속 ${day}일째</b>${nx?' · '+SKN[nx]+'('+nx+'일) 연속 달성 시 +'+SKB[nx]+' 골드':''}`:'';}
   const card=t=>{const d=isDone(t,sel);return `<div class="task${d?' done':''}${editId===t.id?' editing':''}" style="--c:${SC[t.stat]||'var(--mute)'}"><button class="chk" data-c="${t.id}" aria-label="${esc(t.title)} 완료 토글" aria-pressed="${d}">${d?CHECK:''}</button><div class="t">${esc(t.title)}<div class="meta">${t.stat?`<span class="tg">${t.stat}</span>`:''}<span>+${fmt(xpOf(t.df,t.stat))} XP</span><span>⚡${t.df}</span>${t.type==='daily'?`<span>${repText(t)}</span>`:t.type==='anytime'?'<span>기한 없음</span>':''}</div></div><button class="del" data-e="${t.id}" aria-label="${esc(t.title)} 수정"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 13.5l.7-3.2 7.6-7.6a1.4 1.4 0 012 2l-7.6 7.6-2.7 1.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="del" data-x="${t.id}" aria-label="${esc(t.title)} 삭제">✕</button></div>`};
   const dl=ts.filter(t=>t.type==='daily'),aw0=S.tasks.filter(t=>t.type==='anytime'&&(!doneDateOf(t)||isDone(t,sel))),td=ts.filter(t=>t.type!=='daily'&&t.type!=='anytime');
-  list.innerHTML=ts.length||aw0.length?(dl.length?'<h3 class="grp">반복 퀘스트</h3>'+dl.map(card).join(''):'')+(td.length?'<h3 class="grp">이 날만</h3>'+td.map(card).join(''):'')+(aw0.length?'<h3 class="grp">기한 없는 퀘스트</h3>'+aw0.map(card).join(''):''):'<div class="empty">이 날의 퀘스트가 없어요. 아래에서 첫 퀘스트를 추가해 보세요.</div>';
+  list.innerHTML=ts.length||aw0.length?(dl.length?'<h3 class="grp">반복 퀘스트</h3>'+dl.map(card).join(''):'')+(td.length?'<h3 class="grp">이 날만</h3>'+td.map(card).join(''):'')+(aw0.length?'<h3 class="grp">기한 없는 퀘스트</h3>'+aw0.map(card).join(''):''):'<div class="empty">이 날의 퀘스트가 없어요. 위의 ＋ 버튼으로 첫 퀘스트를 추가해 보세요.</div>';
   if(S.ch)drawOpts();
 }
 
 let q={stat:'내공',rep:'once',days:[],n:2,df:2,date:null};
 const qd=()=>q.date||sel; // 퀘스트 날짜: 직접 고르지 않으면 선택한 날짜를 따라가요
 let editId=null;
-function setEditUI(on){fh.hidden=!on;fsub.textContent=on?'저장':'추가';f.classList.toggle('editing',on)}
-function resetForm(){editId=null;ti.value='';q={stat:(S.ch&&S.ch.main)||'내공',rep:'once',days:[],n:2,df:2,date:null};setEditUI(false);render()}
+function setEditUI(on){qdt.textContent=on?'퀘스트 수정':'새 퀘스트';fsub.textContent=on?'저장':'추가';f.classList.toggle('editing',on)}
+function resetForm(){editId=null;ti.value='';q={stat:(S.ch&&S.ch.main)||'내공',rep:'once',days:[],n:2,df:2,date:null};setEditUI(false);if(qdlg.open)qdlg.close();render()}
+function openAdd(){editId=null;ti.value='';q={stat:(S.ch&&S.ch.main)||'내공',rep:'once',days:[],n:2,df:2,date:null};setEditUI(false);render();qdlg.showModal();ti.focus()}
+addq.onclick=openAdd;
+qdlg.addEventListener('close',()=>{if(editId){editId=null;ti.value='';setEditUI(false);render()}}); // Esc·바깥 터치로 닫아도 수정 상태 해제
 function startEdit(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;
   const r=t.rep||{k:'day'};
   editId=id;ti.value=t.title;
   q={stat:t.stat||'내공',rep:t.type==='todo'?'once':t.type==='anytime'?'any':r.k,days:[...(r.days||[])],n:r.n||2,df:t.df,date:t.type==='anytime'?null:(t.type==='todo'?(t.date||t.created):t.created)};
   if(q.rep==='week'&&!q.days.length)q.days=[wdOf(t.created)];
-  setEditUI(true);render();ti.focus();f.scrollIntoView({block:'nearest'});
+  setEditUI(true);render();if(!qdlg.open)qdlg.showModal();ti.focus();
 }
 fcancel.onclick=resetForm;
 function schedText(){
@@ -565,7 +573,7 @@ f.onsubmit=e=>{
     save();resetForm();return;
   }
   S.tasks.push({id:'t'+Date.now(),title,type:tp,rep:rp,df:q.df,stat:q.stat,created:any&&dt>todayIso?todayIso:dt,date:dt});
-  ti.value='';save();render();
+  save();resetForm();toast('퀘스트를 추가했어요');
 };
 
 /* 캐릭터 생성 */
