@@ -148,6 +148,7 @@ dialog h2{font-size:20px;text-align:center}
 #qopts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .statgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .statgrid .pill{padding:6px 0;text-align:center;border-radius:10px}
+#qsub{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.dlab{display:grid;gap:4px;font-size:12px;color:var(--mute)}.dlab input{width:100%;min-width:0;font-size:15px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.pair label{min-width:0}
 .pair label{display:grid;gap:4px;font-size:12px;color:var(--mute)}.pair select{width:100%;min-width:0;font-size:15px}
 .wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.wdays button{height:38px;padding:0;border-radius:10px;font-size:14px}
@@ -486,21 +487,22 @@ function render(){dyeTick();
   if(S.ch)drawOpts();
 }
 
-let q={stat:'내공',rep:'once',days:[],n:2,df:2};
+let q={stat:'내공',rep:'once',days:[],n:2,df:2,date:null};
+const qd=()=>q.date||sel; // 퀘스트 날짜: 직접 고르지 않으면 선택한 날짜를 따라가요
 let editId=null;
 function setEditUI(on){fh.hidden=!on;fsub.textContent=on?'저장':'추가';f.classList.toggle('editing',on)}
-function resetForm(){editId=null;ti.value='';q={stat:(S.ch&&S.ch.main)||'내공',rep:'once',days:[],n:2,df:2};setEditUI(false);render()}
+function resetForm(){editId=null;ti.value='';q={stat:(S.ch&&S.ch.main)||'내공',rep:'once',days:[],n:2,df:2,date:null};setEditUI(false);render()}
 function startEdit(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;
   const r=t.rep||{k:'day'};
   editId=id;ti.value=t.title;
-  q={stat:t.stat||'내공',rep:t.type==='todo'?'once':t.type==='anytime'?'any':r.k,days:[...(r.days||[])],n:r.n||2,df:t.df};
+  q={stat:t.stat||'내공',rep:t.type==='todo'?'once':t.type==='anytime'?'any':r.k,days:[...(r.days||[])],n:r.n||2,df:t.df,date:t.type==='anytime'?null:(t.type==='todo'?(t.date||t.created):t.created)};
   if(q.rep==='week'&&!q.days.length)q.days=[wdOf(t.created)];
   setEditUI(true);render();ti.focus();f.scrollIntoView({block:'nearest'});
 }
 fcancel.onclick=resetForm;
 function schedText(){
-  const t=editId&&S.tasks.find(x=>x.id===editId),base=t?t.created:sel,sd=new Date(base+'T00:00:00'),st=(sd.getMonth()+1)+'월 '+sd.getDate()+'일';
+  const t=editId&&S.tasks.find(x=>x.id===editId),base=qd(),sd=new Date(base+'T00:00:00'),st=(sd.getMonth()+1)+'월 '+sd.getDate()+'일';
   if(q.rep==='once')return st+' 하루만';
   if(q.rep==='any')return '날짜 없이 쌓아두는 할 일 · 완료한 날에 기록돼요';
   return st+'부터 '+repText({created:base,rep:{k:q.rep,days:q.days,n:q.n}});
@@ -509,7 +511,14 @@ function subHtml(){
   let sub='';
   if(q.rep==='week')sub='<div class="wdays" role="group" aria-label="요일">'+WD.map((w,i)=>`<button type="button" class="${q.days.includes(i)?'on':''}" data-wd="${i}" aria-pressed="${q.days.includes(i)}">${w}</button>`).join('')+'</div>';
   if(q.rep==='every')sub=`<div class="stepper"><button type="button" data-nn="-1" aria-label="간격 줄이기">−</button><span><b>${q.n}</b>일마다</span><button type="button" data-nn="1" aria-label="간격 늘리기">+</button></div>`;
-  return sub+`<div class="hint">${schedText()}<br>완료할 때마다 캐릭터·${q.stat} 경험치 +${fmt(xpOf(q.df,q.stat))}</div>`;
+  return dateHtml()+sub+`<div class="hint" id="qhint">${hintInner()}</div>`;
+}
+const hintInner=()=>`${schedText()}<br>완료할 때마다 캐릭터·${q.stat} 경험치 +${fmt(xpOf(q.df,q.stat))}`;
+function dateLocked(){const t=editId&&S.tasks.find(x=>x.id===editId);return !!(t&&t.type==='todo'&&q.rep==='once'&&isDone(t,t.date))}
+function dateHtml(){
+  if(q.rep==='any')return '';
+  const lk=dateLocked();
+  return `<label class="dlab">${q.rep==='once'?'날짜':'시작일'}<input type="date" id="qdate" value="${qd()}"${lk?' disabled':''} required></label>`+(lk?'<div class="hint">완료한 퀘스트는 날짜를 바꿀 수 없어요. 완료를 취소하면 바꿀 수 있어요.</div>':'');
 }
 function drawOpts(){
   const R=[['once','한 번만'],['any','기한 없음'],['day','매일'],['week','매주 (요일 선택)'],['every','며칠마다'],['month','매월']],DF=[[1,'쉬움'],[2,'보통'],[3,'어려움']];
@@ -521,6 +530,7 @@ qopts.onchange=e=>{
   const id=e.target.id;
   if(id==='qrep'){q.rep=e.target.value;if(q.rep==='week'&&!q.days.length)q.days=[wdOf(sel)]}
   else if(id==='qdf')q.df=+e.target.value;
+  else if(id==='qdate'){q.date=e.target.value||null;qhint.innerHTML=hintInner();return} // 날짜 칸은 다시 그리지 않아요 (iOS 날짜 선택창 유지)
   else return;
   qsub.innerHTML=subHtml(); // 선택 칸은 다시 그리지 않아요 (iOS에서 선택창이 다시 열렸다 닫히는 문제)
 };
@@ -530,7 +540,7 @@ qopts.onclick=e=>{
   if(a)q.stat=a.dataset.st;
   if(w){const i=+w.dataset.wd,has=q.days.includes(i);if(!has)q.days=[...q.days,i];else if(q.days.length>1)q.days=q.days.filter(x=>x!==i)}
   if(n)q.n=Math.min(30,Math.max(2,q.n+ +n.dataset.nn));
-  drawOpts();
+  if(a||w||n)drawOpts(); // 칩·요일·간격 버튼을 눌렀을 때만 다시 그려요 (날짜·선택 칸은 그대로 둬요)
 };
 cal.onclick=e=>{const b=e.target.closest('[data-d]');if(b){sel=b.dataset.d;render()}};
 list.onclick=e=>{
@@ -545,13 +555,16 @@ document.getElementById('today').onclick=()=>{sel=todayIso;view=new Date();view.
 f.onsubmit=e=>{
   e.preventDefault();
   const title=ti.value.trim();if(!title)return;
-  const once=q.rep==='once',any=q.rep==='any',days=q.days.length?[...q.days]:[wdOf(sel)],rp=once||any?undefined:{k:q.rep,days,n:q.n},tp=any?'anytime':once?'todo':'daily';
+  const once=q.rep==='once',any=q.rep==='any',days=q.days.length?[...q.days]:[wdOf(qd())],rp=once||any?undefined:{k:q.rep,days,n:q.n},tp=any?'anytime':once?'todo':'daily';
+  const dt=qd();
   if(editId){
     const t=S.tasks.find(x=>x.id===editId);
-    if(t){t.title=title;t.stat=q.stat;t.df=q.df;t.type=tp;t.rep=rp;if(any&&t.created>todayIso)t.created=todayIso}
+    if(t){const lk=dateLocked();t.title=title;t.stat=q.stat;t.df=q.df;t.type=tp;t.rep=rp;
+      if(any){if(t.created>todayIso)t.created=todayIso}
+      else if(!lk){t.created=dt;t.date=dt}}
     save();resetForm();return;
   }
-  S.tasks.push({id:'t'+Date.now(),title,type:tp,rep:rp,df:q.df,stat:q.stat,created:any&&sel>todayIso?todayIso:sel,date:sel});
+  S.tasks.push({id:'t'+Date.now(),title,type:tp,rep:rp,df:q.df,stat:q.stat,created:any&&dt>todayIso?todayIso:dt,date:dt});
   ti.value='';save();render();
 };
 
