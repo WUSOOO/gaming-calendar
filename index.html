@@ -135,6 +135,28 @@ dialog h2{font-size:20px;text-align:center}
 .empty{color:var(--mute);padding:16px 4px}
 
 /* 퀘스트 추가 */
+.qtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin:12px 0 4px}.qtop .addq{margin:0}.srb{padding:9px 14px;border-radius:12px;font-size:16px}
+.vseg{display:flex;gap:6px;justify-content:center;margin:0 0 10px}.vseg button{padding:3px 16px;font-size:13px;border-radius:999px}.vseg button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:#fff}
+.wk{display:grid;gap:6px}.wday{background:var(--panel2);border:2px solid transparent;border-radius:12px;padding:8px 10px;cursor:pointer;display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px}.wday.today{border-color:var(--xp)}.wday.sel{border-color:var(--sel);background:color-mix(in srgb,var(--sel) 24%,var(--panel2))}
+.wh{display:grid;gap:2px;align-content:start}.wh b{font-weight:400}.wh span{font-size:13px;color:var(--mute)}.wh small{font-size:11px;color:var(--ok)}
+.wl2{display:grid;gap:4px;min-width:0}.wi{display:flex;gap:8px;align-items:baseline;border-left:4px solid var(--c);padding-left:8px;min-width:0}.wi.done .wn{text-decoration:line-through;color:var(--mute)}.wt{font-size:12px;color:var(--mute);flex:none;min-width:44px}.wn{overflow-wrap:anywhere;font-size:14px}.we{color:var(--mute)}
+.memo{font-size:12px;color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3px;max-height:3.8em;overflow:hidden}
+#qmemo{width:100%;resize:vertical;min-height:56px;font:inherit;font-size:14px}
+.tmrow{display:grid;gap:4px;margin-top:8px;font-size:12px;color:var(--mute)}.tmin{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tmin input{width:134px;height:38px;padding:4px 8px;font-size:15px;-webkit-appearance:none;appearance:none}.tmin .tclr{padding:4px 10px;color:var(--mute)}
+#qremwrap{margin-top:6px}#qremwrap .dlab select{flex:0 1 160px;min-width:0}
+#srdlg{width:min(94vw,440px);max-height:88vh;overflow:auto}#srq{width:100%}
+.dv{display:grid;gap:8px}
+.dvad{display:flex;gap:8px;align-items:flex-start;background:var(--panel2);border-radius:12px;padding:8px 10px}.dvlab{font-size:12px;color:var(--mute);flex:none;min-width:38px;padding-top:4px}.dvchs{display:grid;gap:4px;min-width:0;flex:1}
+.dvch{display:flex;align-items:center;gap:8px;border-left:4px solid var(--c);padding:2px 8px;cursor:pointer;min-width:0;overflow-wrap:anywhere}.dvch.done span{text-decoration:line-through;color:var(--mute)}
+.dvc{width:22px;height:22px;border-radius:7px;padding:0;flex:none;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--c,var(--mute));background:transparent;color:#10131f}.done .dvc{background:var(--c)}.dvc svg{width:13px;height:13px}
+.dvs{max-height:60vh;overflow-y:auto;border-radius:12px;background:var(--panel2);position:relative}.dvg{position:relative}
+.dvh{position:absolute;left:0;right:0;border-top:1px solid var(--line);cursor:pointer}.dvl{position:absolute;left:6px;top:2px;font-size:11px;color:var(--mute)}
+.dvb{position:absolute;left:50px;right:6px;top:0;bottom:0;pointer-events:none}
+.dvb1{position:absolute;pointer-events:auto;box-sizing:border-box;background:color-mix(in srgb,var(--c) 22%,var(--panel));border:2px solid color-mix(in srgb,var(--c) 70%,transparent);border-left:5px solid var(--c);border-radius:8px;padding:2px 6px;display:flex;gap:6px;align-items:flex-start;overflow:hidden;cursor:pointer;min-width:0}
+.dvb1.done{opacity:.6}.dvb1.done b{text-decoration:line-through}.dvt{min-width:0;font-size:13px;line-height:1.2}.dvt small{display:block;font-size:11px;color:var(--mute)}.dvt b{font-weight:400;overflow-wrap:anywhere}
+.dvn{position:absolute;left:-44px;right:0;height:0;border-top:2px solid var(--hp);pointer-events:none}
+.srb2{padding:3px 12px;font-size:13px;border-radius:999px}
+.until{display:grid;gap:6px;margin-top:8px}.upre{display:flex;flex-wrap:wrap;gap:6px}.upre button{padding:3px 10px;font-size:13px;border-radius:999px}
 #deldlg{width:min(92vw,360px)}#deldlg .dbtns{display:grid;gap:8px}#deldlg .danger{border-color:var(--hp);color:var(--hp)}
 #qdlg{width:min(94vw,440px);max-height:92vh;overflow:auto}
 .addq{width:100%;margin:12px 0 4px;padding:11px;border:2px dashed var(--sel);border-radius:12px;background:transparent;color:var(--sel);font-size:16px}.addq:hover{background:color-mix(in srgb,var(--sel) 12%,transparent)}
@@ -195,6 +217,7 @@ button:disabled,.add:disabled{background:#6b7088;border-color:#6b7088;color:#c4c
   </section>
 
   <section class="panel cal-panel" aria-label="달력">
+    <div class="vseg" role="group" aria-label="보기"><button type="button" data-vm="month" aria-pressed="true">월간</button><button type="button" data-vm="week" aria-pressed="false">주간</button><button type="button" data-vm="day" aria-pressed="false">일간</button><button type="button" class="srb2" id="srb2" aria-label="검색">🔍</button></div>
     <div class="chead">
       <button id="prev" aria-label="이전 달">‹</button>
       <h2 id="mt"></h2>
@@ -207,7 +230,7 @@ button:disabled,.add:disabled{background:#6b7088;border-color:#6b7088;color:#c4c
   <section class="panel quests" aria-label="퀘스트">
     <div class="dayhead" id="dh"></div>
     <div class="prog" id="prog"></div><div class="skc" id="skc"></div>
-    <button type="button" class="addq" id="addq">＋ 새 퀘스트 추가</button>
+    <div class="qtop"><button type="button" class="addq" id="addq">＋ 새 퀘스트 추가</button><button type="button" class="srb" id="srb" aria-label="검색">🔍</button></div>
     <div id="list"></div>
   </section>
 
@@ -227,9 +250,17 @@ button:disabled,.add:disabled{background:#6b7088;border-color:#6b7088;color:#c4c
       <button class="add" id="fsub">추가</button>
     </div>
     <div id="qopts"></div>
+    <textarea id="qmemo" rows="2" maxlength="300" placeholder="메모 (선택)" aria-label="메모"></textarea>
   </form>
 </dialog>
 <dialog id="deldlg" aria-label="Delete"></dialog>
+<dialog id="srdlg" aria-labelledby="srt">
+  <div class="shead"><h2 id="srt">퀘스트 검색</h2></div>
+  <input id="srq" type="search" placeholder="이름이나 메모로 검색" aria-label="검색" autocomplete="off">
+  <div class="chips" id="srchips"></div>
+  <div class="slist2" id="srres"></div>
+  <div class="dfoot"><button type="button" id="srclose">닫기</button></div>
+</dialog>
 <dialog id="edlg" aria-labelledby="edt">
   <h2 id="edt">캐릭터 수정</h2>
   <input id="ename" placeholder="캐릭터 이름 (1~12자)" maxlength="12" aria-label="캐릭터 이름" autocomplete="off">
@@ -279,7 +310,7 @@ button:disabled,.add:disabled{background:#6b7088;border-color:#6b7088;color:#c4c
 <script>
 const TEST=false,VER='0.1',KEY='gaming-calendar-v1';
 const LANG=(()=>{try{const x=localStorage.getItem('gaming-calendar-lang');if(x==='ko'||x==='en')return x}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'en'})();
-const EN={" · {s}({n}일) 연속 달성 시 +{g} 골드": " · {s} streak ({n} days): +{g} gold", " · 과로 중": " · overworked", " · 버그나 의견은 만든 사람에게 알려 주세요.": " · Please send bugs and feedback to the creator.", " · 사려면 {n}골드": " · {n} gold to buy", " 골드": " gold", " 늘리기": " increase", " 다음": " next", " 많음": " More", " 외 {n}개": " and {n} more", " 이전": " previous", " 인벤토리에 보관돼요.": " Kept in your inventory.", " 줄이기": " decrease", " 획득": " earned", "\"{x}\" 보상을 사용했어요. (-{p} 골드)": "Used reward \"{x}\". (-{p} gold)", "\"{x}\" 수정 중이에요.": "Editing \"{x}\".", ", 백업이 필요해요": ", backup needed", ", 아이템 {n}개": ", {n} items", ", 퀘스트 {t}개 중 {n}개 완료": ", {n} of {t} quests done", "1년": "1 year", "1주": "1 week", "3일이 지난 날짜는 체크할 수 없어요": "You can't check off dates more than 3 days ago", "4주": "4 weeks", "6개월": "6 months", "<b>{n}</b>일마다": "Every <b>{n}</b> days", "HP 물약": "HP Potion", "HP 물약을 마셨어요. HP ": "Drank an HP potion. HP ", "HP가 가득 차 있어요": "HP is already full", "HP를 20 회복해요.": "Restores 20 HP.", "{a} / {b} 완료": "{a} / {b} done", "{d} 하루만": "Once on {d}", "{d}부터 {r}": "{r}, starting {d}", "{m}월": "{ms}", "{m}월 {d}일": "{ms} {d}", "{n}개": "{n}", "{n}개 완료": "{n} done", "{n}번": "{n}", "{n}일": "{n} day{pl}", "{n}일 연속으로 퀘스트를 완료해요": "Complete quests {n} days in a row", "{n}일 유지": "Lasts {n} days", "{n}일 전": "{n} day{pl} ago", "{n}일마다": "Every {n} days", "{n}일째 활동 없음": "{n} day{pl} inactive", "{n}회 사용": "Used {n} time{pl}", "{r} 필요 · {p}골드": "{r} required · {p} gold", "{s} Lv.{n} 달성": "Reached {s} Lv.{n}", "{s} 레벨 {n} 달성": "Reach {s} level {n}", "{x} 구매, {p} 골드": "Buy {x}, {p} gold", "{x} 다시, {p} 골드": "{x} again, {p} gold", "{x} 다음": "{x} next", "{x} 사용, {p} 골드": "Use {x}, {p} gold", "{x} 삭제": "Delete {x}", "{x} 수정": "Edit {x}", "{x} 완료 토글": "Toggle complete: {x}", "{x} 완료! {n}일 동안 유지돼요. (-{p} 골드)": "{x} done! Lasts {n} days. (-{p} gold)", "{x} 이전": "{x} previous", "{x} 잠김, {r} 필요": "{x} locked, requires {r}", "{x}, {p} 골드": "{x}, {p} gold", "{x}을(를) 구입해서 착용했어요. (-{p} 골드)": "Bought and equipped {x}. (-{p} gold)", "{x}을(를) 인벤토리에 넣었어요. (보유 {n}개, -{p} 골드)": "Added {x} to your inventory. (Owned {n}, -{p} gold)", "{x}을(를) 착용했어요.": "Equipped {x}.", "{x}을(를) 해제했어요.": "Removed {x}.", "{y}년 {m}월": "{mn} {y}", "가방": "Bag", "가장 높은 스탯": "Highest stat", "간격 늘리기": "Increase interval", "간격 줄이기": "Decrease interval", "갈색": "Brown", "감소 유예 {n}일 · 쓰러질 때 골드 손실 {l}%": "Decay grace {n} days · Gold lost on defeat {l}%", "감소 주의": "Decay warning", "감소 중": "Decaying", "강철 멘탈": "Iron Will", "개 · 현재 칭호: ": " · Current title: ", "개근 전설": "Perfect Attendance", "검정": "Black", "경험치 +{n}%": "XP +{n}%", "경험치 {a} / {b}": "XP {a} / {b}", "경험치가 줄어들고 있어요": "XP is decreasing", "골드 +{n}%": "Gold +{n}%", "과로 · 보상 {n}%": "Overwork · reward {n}%", "관계 할인 {n}%": "Social discount {n}%", "구두": "Dress shoes", "균형 잡힌 삶": "Balanced Life", "금색": "Gold", "기록": "Log", "기록 열기": "Open log", "기록은 이 브라우저에만 저장돼요. 브라우저 데이터를 지우거나 다른 기기에서 열면 사라지니까 가끔 백업해 두세요. 마지막 백업: ": "Your data is saved only in this browser. It disappears if you clear browser data or open the app on another device, so back it up now and then. Last backup: ", "기한 없는 퀘스트": "No-deadline quests", "기한 없음": "No deadline", "꾸준한 사람": "Steady Soul", "난이도": "Difficulty", "날짜": "Date", "날짜 없이 쌓아두는 할 일 · 완료한 날에 기록돼요": "A to-do with no date · recorded on the day you finish it", "남색": "Navy", "남은 {n}일 · 지나면 원래대로 돌아와요": "{n} day{pl} left · Reverts to normal afterwards", "남은 포인트 ": "Points left: ", "남은 포인트 {n}개를 모두 나눠 주세요.": "Please spend all {n} remaining points.", "내 보상": "My Rewards", "내일부터 감소": "Decays from tomorrow", "내일부터 줄어들어요": "Starts decreasing tomorrow", "노랑": "Yellow", "놓친 퀘스트로 HP -{n}": "Missed quests: HP -{n}", "능력 효과": "Stat effects", "다시 받기 ": "Redo ", "다시 염색 ": "Re-dye ", "단발": "Bob", "달성률은 지금 있는 퀘스트 기준으로 계산해요. 삭제한 퀘스트는 포함되지 않아요.": "Completion rates are based on your current quests. Deleted quests are not included.", "덮어쓰기": "Overwrite", "똥머리": "Bun", "러너": "Runner", "레벨 4·7·10에 유예 +1일, 레벨당 손실 -2.5%p": "+1 grace day at Lv. 4/7/10, loss -2.5 pts per level", "레벨 업! Lv.": "Level up! Lv.", "레벨당 +1%": "+1% per level", "레벨당 +2%": "+2% per level", "레벨당 -1.5%": "-1.5% per level", "레벨당 에너지 +2": "+2 energy per level", "마당발": "Social Butterfly", "마스크": "Mask", "매월": "Monthly", "매월 {n}일": "Monthly on day {n}", "매일": "Daily", "매주 (요일 선택)": "Weekly (pick days)", "매주 {d}": "Every {d}", "머리띠": "Headband", "머리색": "Hair color", "며칠마다": "Every few days", "모두 지우기": "Erase everything", "모든 스탯을 레벨 5 이상으로 올려요": "Raise all stats to level 5 or higher", "모든 스탯의 감소 유예를 오늘부터 다시 시작해요. 유예 기간 동안 줄어들지 않아요.": "Restarts the decay grace period for all stats from today. Stats won't decrease during the grace period.", "모은 칭호 ": "Titles collected: ", "모자": "Hats", "모험 {n}일째": "Adventure day {n}", "목도리": "Scarf", "미보유": "Not owned", "미용실": "Salon", "미용실·염색": "Salon & Dye", "민트 염색": "Mint dye", "반년의 기적": "Half-Year Miracle", "반바지": "Shorts", "반복": "Repeat", "반복 퀘스트": "Repeating quests", "밝은": "Light", "백업 코드": "Backup code", "백업 코드가 올바르지 않아요.": "The backup code is not valid.", "백업 코드가 올바르지 않아요. 전체를 다시 붙여넣어 주세요.": "The backup code is not valid. Please paste the whole code again.", "백업 코드를 여기에 붙여넣거나 파일을 불러오세요": "Paste your backup code here, or load a file", "백업하기": "Back up", "백전노장": "Battle-Hardened", "백팩": "Backpack", "번 골드": "Gold earned", "번 골드는 지금 완료 표시된 퀘스트 기준이에요. 쓴 골드와 쓰러진 횟수는 기록 기능이 생긴 뒤부터 쌓여요.": "Earned gold is based on quests currently marked done. Gold spent and times fainted are counted from when the log feature was added.", "베이지": "Beige", "베테랑": "Veteran", "보라 염색": "Purple dye", "보상을 삭제했어요.": "Reward deleted.", "보상을 수정했어요: ": "Reward updated: ", "보상을 추가했어요: ": "Reward added: ", "보유": "Owned", "보유 {n}개": "Owned: {n}", "보조 · 경험치 +10%": "Secondary · XP +10%", "보조 스탯 (경험치 +10%)": "Secondary stat (XP +10%)", "보통": "Normal", "복사": "Copy", "복사하지 못했어요. 위 글자를 직접 선택해서 복사해 주세요.": "Couldn't copy. Please select the text above and copy it manually.", "복사했어요. 메모장 같은 곳에 붙여넣어 보관하세요.": "Copied. Paste it somewhere safe, like a notes app.", "복원": "Restore", "복원하기": "Restore from backup", "복원하지 못했어요. 브라우저 저장소를 쓸 수 없어요.": "Couldn't restore. Browser storage isn't available.", "복원할 백업 코드": "Backup code to restore", "복원했어요. 다시 불러오는 중...": "Restored. Reloading...", "부츠": "Boots", "분홍": "Pink", "비니": "Beanie", "빨강": "Red", "뾰족": "Spiky", "사교계의 별": "Star of Society", "사용": "Use", "살림꾼": "Homemaker", "상의": "Tops", "상점": "Shop", "상점 열기, 골드 {n}": "Open shop, {n} gold", "상점 할인 {n}%": "Shop discount {n}%", "상점에서 구입하면 여기에 보관돼요.": "Items you buy in the shop are kept here.", "상점에서 처음 물건을 사요": "Buy something in the shop for the first time", "새 퀘스트": "New quest", "생활의 달인": "Life Master", "선글라스": "Sunglasses", "선택하세요": "Choose one", "소모품": "Consumables", "소모품이 없어요.": "No consumables.", "소품": "Accessories", "수련생": "Apprentice", "수정을 취소했어요.": "Edit canceled.", "쉬움": "Easy", "스탯": "Stats", "스탯 오각형 차트: ": "Stat pentagon chart: ", "슬랙스": "Slacks", "슬리퍼": "Slippers", "습관의 힘": "Power of Habit", "시작일": "Start date", "신발": "Shoes", "신발가게": "Shoe Store", "쓰러졌어요! 레벨과 골드가 줄었습니다": "You fainted! You lost a level and some gold", "쓰러진 횟수": "Times fainted", "쓴 골드": "Gold spent", "아직 가진 아이템이 없어요.": "You don't have any items yet.", "아직 보상이 없어요. 아래에서 직접 만들어 보세요.": "No rewards yet. Create your own below.", "아직 사용 안 함": "Not used yet", "아직 없음": "None yet", "아직 완료할 수 없는 날이에요": "You can't complete quests for this day yet", "안경": "Glasses", "안경점": "Optician", "앞머리 커트": "Bangs cut", "앞머리가 자랐어요.": "Your bangs grew out.", "야구모자": "Baseball cap", "약국·스파": "Pharmacy & Spa", "어려움": "Hard", "얼굴": "Face", "없음": "None", "에너지 {a} / {b}": "Energy {a} / {b}", "연속 달성": "Current streak", "염색": "Dye", "염색은 30일 동안 유지돼요. 지나면 원래 머리색으로 돌아오고, 다른 색으로 다시 염색할 수도 있어요.": "Dye lasts 30 days. After that your hair returns to its original color, and you can dye it again in another color.", "염색이 빠졌어요. 원래 머리색으로 돌아왔어요.": "Your dye faded. Your original hair color is back.", "영웅": "Hero", "예정": "upcoming", "오늘": "Today", "오렌지 염색": "Orange dye", "옷 색은 캐릭터 카드에서 고른 상의 색이 그대로 적용돼요.": "Clothes use the top color you picked on your character card.", "옷 색은 캐릭터 카드에서 고른 상의·하의 색이 그대로 적용돼요.": "Clothes use the top and bottom colors you picked on your character card.", "옷 색은 캐릭터 카드에서 고른 하의 색이 그대로 적용돼요.": "Clothes use the bottom color you picked on your character card.", "옷 종류": "Clothing type", "옷가게": "Clothing Store", "와이셔츠": "Dress shirt", "와인 염색": "Wine dye", "완료한 퀘스트": "Quests completed", "완료한 퀘스트는 날짜를 바꿀 수 없어요. 완료를 취소하면 바꿀 수 있어요.": "Completed quests can't change date. Undo the completion to change it.", "완료할 때마다 캐릭터·{s} 경험치 +{x}": "Each completion: character & {s} XP +{x}", "왕관": "Crown", "왕관을 쓴 자": "Crowned One", "외형": "Looks", "외형 아이템이 없어요.": "No look items.", "요일": "Weekdays", "운동화": "Sneakers", "원래대로": "Reset", "월별 달성률": "Monthly completion rates", "유지 중 · 남은 {n}일": "Active · {n} day{pl} left", "은발 (탈색)": "Silver (bleached)", "이 날만": "This day only", "이 날의 퀘스트가 없어요. 위의 ＋ 버튼으로 첫 퀘스트를 추가해 보세요.": "No quests for this day. Tap the ＋ button above to add your first quest.", "이름을 입력해 주세요.": "Please enter a name.", "이번 달 달성률": "This month's rate", "이번 주 달성률": "This week's rate", "인벤토리 열기": "Open inventory", "일어서는 자": "Back on Your Feet", "입어보기": "Try on", "입어보는 중": "Trying on", "입어보는 중: {a}": "Trying on: {a}", "작심삼일 돌파": "Beat the 3-Day Slump", "잠김": "Locked", "잡화점": "General Store", "잡화점에서 왕관을 사요": "Buy a crown at the General Store", "장발": "Long hair", "장착": "Equip", "저장": "Save", "저장을 시도했어요. 파일이 안 생기면 \"복사\"를 이용해 주세요.": "Tried to save. If no file appears, use \"Copy\".", "저장을 시도했어요. 파일이 안 생기면 \\\"복사\\\"를 이용해 주세요.": "Tried to save. If no file appears, use \"Copy\".", "저장을 취소했어요.": "Save canceled.", "적음 ": "Less ", "전설": "Legend", "전체 완료": "Total completed", "전체 초기화": "Reset everything", "정말 모두 지울까요? 되돌릴 수 없어요.": "Really erase everything? This cannot be undone.", "정장 재킷": "Suit jacket", "주 · 경험치 +20%": "Primary · XP +20%", "주 스탯 (경험치 +20%)": "Primary stat (XP +20%)", "주 스탯과 보조 스탯을 모두 골라 주세요.": "Please choose both a primary and a secondary stat.", "주황": "Orange", "줄어들고 있는 스탯이 없어요.": "No stats are decreasing.", "지금 기록을 이 백업으로 덮어써요. 계속할까요?": "This will overwrite your current data with this backup. Continue?", "지금은 필요 없어요 (오늘 모든 스탯이 활동 중)": "Not needed now (all stats are active today)", "짙은": "Dark", "착용": "Wear", "착용 중": "Wearing", "처음 분배로": "Reset points", "처음 쓰러졌다가 다시 일어나요": "Faint for the first time and get back up", "처음부터 다시": "Start over", "철인": "Ironman", "첫 쇼핑": "First Purchase", "첫걸음": "First Step", "청바지": "Jeans", "청색": "Denim", "초기화하지 못했어요.": "Couldn't reset.", "초기화했어요. 다시 불러오는 중...": "Reset done. Reloading...", "초록": "Green", "최고 연속 기록": "Best streak", "최근 12주": "Last 12 weeks", "최근 12주 동안 하루에 완료한 퀘스트 수. 진할수록 많이 완료한 날이에요.": "Quests completed per day over the last 12 weeks. Darker means more.", "최근 30일 동안 완료한 퀘스트가 없어요.": "No quests completed in the last 30 days.", "최근 30일 완료": "Completed in last 30 days", "추가": "Add", "축구 유니폼": "Soccer jersey", "취소": "Cancel", "치마": "Skirt", "칭호 획득: {a}": "Title earned: {a}", "카키": "Khaki", "캐릭터": "Character", "캐릭터 Lv.": "Character Lv.", "캐릭터 레벨 {n} 달성": "Reach character level {n}", "캐릭터와 모든 기록을 지우고 새로 시작해요. 먼저 백업해 두세요.": "Erases your character and all records and starts fresh. Back up first.", "퀘스트 마스터": "Quest Master", "퀘스트 수정": "Edit quest", "퀘스트를 처음 완료해요": "Complete a quest for the first time", "퀘스트를 총 {n}개 완료해요": "Complete {n} quests in total", "퀘스트를 추가했어요": "Quest added", "태닝": "Tan", "테스트 v": "Test v", "테스트 버전 v": "Test version v", "트레이닝 바지": "Track pants", "파랑": "Blue", "파마": "Perm", "파마가 풀렸어요.": "Your perm wore off.", "파마는 90일, 앞머리 커트는 30일 유지돼요. 묶는 머리 같은 기본 헤어 스타일은 캐릭터 카드에서 무료로 바꿀 수 있어요.": "Perms last 90 days and bangs cuts last 30 days. Basic hairstyles like tied-up hair can be changed for free on your character card.", "파마는 90일, 앞머리 커트와 염색은 30일 유지돼요. 지나면 원래대로 돌아와요. 기본 헤어 스타일과 머리색은 캐릭터 카드에서 무료로 바꿀 수 있어요.": "Perms last 90 days; bangs cuts and dyes last 30 days. After that it reverts. Basic hairstyles and hair colors can be changed for free on your character card.", "파일 불러오기": "Load file", "파일로 저장": "Save as file", "파일로 저장하지 못했어요. \"복사\"를 이용해 주세요.": "Could not save as a file. Use \"Copy\" instead.", "파일로 저장하지 못했어요. \\\"복사\\\"를 이용해 주세요.": "Could not save as a file. Use \"Copy\" instead.", "파일로 저장했어요.": "Saved as a file.", "파일을 불러왔어요. \"복원\"을 눌러 주세요.": "File loaded. Press \"Restore\".", "파일을 불러왔어요. \\\"복원\\\"을 눌러 주세요.": "File loaded. Press \"Restore\".", "파일을 읽지 못했어요.": "Could not read the file.", "파일이 너무 커요.": "The file is too large.", "패딩": "Puffer jacket", "평정심": "Composure", "포니테일": "Ponytail", "피부": "Skin", "핑크 염색": "Pink dye", "하루 에너지 {n}": "Daily energy {n}", "하의": "Bottoms", "학자": "Scholar", "한 번만": "Once", "해당 퀘스트 없음": "No quests", "해제": "Remove", "헤드폰": "Headphones", "헤어": "Hair", "현자": "Sage", "활동이 없어 경험치 감소: ": "No activity, XP decreased: ", "회색": "Gray", "후드티": "Hoodie", "휴식권": "Rest Pass", "휴식권을 사용했어요. {n}일간 스탯이 줄어들지 않아요.": "Used a Rest Pass. Your stats won't decrease for {n} days.", "흰색": "White", "🔥 {s} 연속 달성! 보너스 +{g} 골드": "🔥 {s} streak! Bonus +{g} gold", "🔥 연속 {n}일째": "🔥 Day {n} streak", "체력": "Stamina", "내공": "Intellect", "생활": "Lifestyle", "관계": "Social", "멘탈": "Resilience", "게이밍 캘린더": "Gaming Calendar", "가게 목록": "Shops", "가게 상품": "Shop items", "가격": "Price", "가격 (골드)": "Price (gold)", "기록 내용": "Log contents", "기록 종류": "Log sections", "다음 달": "Next month", "달력": "Calendar", "보상 이름": "Reward name", "새 보상 (예: 커피 한 잔)": "New reward (e.g. a cup of coffee)", "이전 달": "Previous month", "캐릭터 상태": "Character status", "캐릭터 수정": "Edit character", "캐릭터 이름": "Character name", "캐릭터 이름 (1~12자)": "Character name (1-12 characters)", "퀘스트": "Quests", "퀘스트 이름": "Quest name", "가격 기준: 한 달 꾸준히 하면 약 1,500골드, 실제 월 실수령액 정도로 봐요. 예) 커피 한 잔 3, 영화 7, 외식 15, 새 게임 35": "Price guide: a steady month earns about 1,500 gold, roughly a real monthly take-home pay. e.g. coffee 3, movie 7, dining out 15, new game 35", "닫기": "Close", "모험 시작": "Start adventure", "모험을 시작할 캐릭터를 골라 주세요.": "Choose the character who will go on the adventure.", "상점 가기": "Go to shop", "수정 취소": "Cancel edit", "인벤토리": "Inventory", "요약": "Summary", "칭호": "Titles", "캐릭터 만들기": "Create your character", "＋ 새 퀘스트 추가": "＋ Add new quest", "설정": "Settings", "언어": "Language", "반복 퀘스트 삭제": "Delete repeating quest", "\"{x}\"는 반복 퀘스트예요. 어떻게 지울까요?": "\"{x}\" is a repeating quest. How do you want to delete it?", "이 날만 삭제": "Delete this day only", "이 날부터 모두 삭제": "Delete this day and all after", "전부 삭제": "Delete all occurrences", "이 날의 퀘스트만 삭제했어요": "Deleted the quest for this day only", "이 날부터의 퀘스트를 삭제했어요": "Deleted the quest from this day on"};
+const EN={" · {s}({n}일) 연속 달성 시 +{g} 골드": " · {s} streak ({n} days): +{g} gold", " · 과로 중": " · overworked", " · 버그나 의견은 만든 사람에게 알려 주세요.": " · Please send bugs and feedback to the creator.", " · 사려면 {n}골드": " · {n} gold to buy", " 골드": " gold", " 늘리기": " increase", " 다음": " next", " 많음": " More", " 외 {n}개": " and {n} more", " 이전": " previous", " 인벤토리에 보관돼요.": " Kept in your inventory.", " 줄이기": " decrease", " 획득": " earned", "\"{x}\" 보상을 사용했어요. (-{p} 골드)": "Used reward \"{x}\". (-{p} gold)", "\"{x}\" 수정 중이에요.": "Editing \"{x}\".", ", 백업이 필요해요": ", backup needed", ", 아이템 {n}개": ", {n} items", ", 퀘스트 {t}개 중 {n}개 완료": ", {n} of {t} quests done", "1년": "1 year", "1주": "1 week", "3일이 지난 날짜는 체크할 수 없어요": "You can't check off dates more than 3 days ago", "4주": "4 weeks", "6개월": "6 months", "<b>{n}</b>일마다": "Every <b>{n}</b> days", "HP 물약": "HP Potion", "HP 물약을 마셨어요. HP ": "Drank an HP potion. HP ", "HP가 가득 차 있어요": "HP is already full", "HP를 20 회복해요.": "Restores 20 HP.", "{a} / {b} 완료": "{a} / {b} done", "{d} 하루만": "Once on {d}", "{d}부터 {r}": "{r}, starting {d}", "{m}월": "{ms}", "{m}월 {d}일": "{ms} {d}", "{n}개": "{n}", "{n}개 완료": "{n} done", "{n}번": "{n}", "{n}일": "{n} day{pl}", "{n}일 연속으로 퀘스트를 완료해요": "Complete quests {n} days in a row", "{n}일 유지": "Lasts {n} days", "{n}일 전": "{n} day{pl} ago", "{n}일마다": "Every {n} days", "{n}일째 활동 없음": "{n} day{pl} inactive", "{n}회 사용": "Used {n} time{pl}", "{r} 필요 · {p}골드": "{r} required · {p} gold", "{s} Lv.{n} 달성": "Reached {s} Lv.{n}", "{s} 레벨 {n} 달성": "Reach {s} level {n}", "{x} 구매, {p} 골드": "Buy {x}, {p} gold", "{x} 다시, {p} 골드": "{x} again, {p} gold", "{x} 다음": "{x} next", "{x} 사용, {p} 골드": "Use {x}, {p} gold", "{x} 삭제": "Delete {x}", "{x} 수정": "Edit {x}", "{x} 완료 토글": "Toggle complete: {x}", "{x} 완료! {n}일 동안 유지돼요. (-{p} 골드)": "{x} done! Lasts {n} days. (-{p} gold)", "{x} 이전": "{x} previous", "{x} 잠김, {r} 필요": "{x} locked, requires {r}", "{x}, {p} 골드": "{x}, {p} gold", "{x}을(를) 구입해서 착용했어요. (-{p} 골드)": "Bought and equipped {x}. (-{p} gold)", "{x}을(를) 인벤토리에 넣었어요. (보유 {n}개, -{p} 골드)": "Added {x} to your inventory. (Owned {n}, -{p} gold)", "{x}을(를) 착용했어요.": "Equipped {x}.", "{x}을(를) 해제했어요.": "Removed {x}.", "{y}년 {m}월": "{mn} {y}", "가방": "Bag", "가장 높은 스탯": "Highest stat", "간격 늘리기": "Increase interval", "간격 줄이기": "Decrease interval", "갈색": "Brown", "감소 유예 {n}일 · 쓰러질 때 골드 손실 {l}%": "Decay grace {n} days · Gold lost on defeat {l}%", "감소 주의": "Decay warning", "감소 중": "Decaying", "강철 멘탈": "Iron Will", "개 · 현재 칭호: ": " · Current title: ", "개근 전설": "Perfect Attendance", "검정": "Black", "경험치 +{n}%": "XP +{n}%", "경험치 {a} / {b}": "XP {a} / {b}", "경험치가 줄어들고 있어요": "XP is decreasing", "골드 +{n}%": "Gold +{n}%", "과로 · 보상 {n}%": "Overwork · reward {n}%", "관계 할인 {n}%": "Social discount {n}%", "구두": "Dress shoes", "균형 잡힌 삶": "Balanced Life", "금색": "Gold", "기록": "Log", "기록 열기": "Open log", "기록은 이 브라우저에만 저장돼요. 브라우저 데이터를 지우거나 다른 기기에서 열면 사라지니까 가끔 백업해 두세요. 마지막 백업: ": "Your data is saved only in this browser. It disappears if you clear browser data or open the app on another device, so back it up now and then. Last backup: ", "기한 없는 퀘스트": "No-deadline quests", "기한 없음": "No deadline", "꾸준한 사람": "Steady Soul", "난이도": "Difficulty", "날짜": "Date", "날짜 없이 쌓아두는 할 일 · 완료한 날에 기록돼요": "A to-do with no date · recorded on the day you finish it", "남색": "Navy", "남은 {n}일 · 지나면 원래대로 돌아와요": "{n} day{pl} left · Reverts to normal afterwards", "남은 포인트 ": "Points left: ", "남은 포인트 {n}개를 모두 나눠 주세요.": "Please spend all {n} remaining points.", "내 보상": "My Rewards", "내일부터 감소": "Decays from tomorrow", "내일부터 줄어들어요": "Starts decreasing tomorrow", "노랑": "Yellow", "놓친 퀘스트로 HP -{n}": "Missed quests: HP -{n}", "능력 효과": "Stat effects", "다시 받기 ": "Redo ", "다시 염색 ": "Re-dye ", "단발": "Bob", "달성률은 지금 있는 퀘스트 기준으로 계산해요. 삭제한 퀘스트는 포함되지 않아요.": "Completion rates are based on your current quests. Deleted quests are not included.", "덮어쓰기": "Overwrite", "똥머리": "Bun", "러너": "Runner", "레벨 4·7·10에 유예 +1일, 레벨당 손실 -2.5%p": "+1 grace day at Lv. 4/7/10, loss -2.5 pts per level", "레벨 업! Lv.": "Level up! Lv.", "레벨당 +1%": "+1% per level", "레벨당 +2%": "+2% per level", "레벨당 -1.5%": "-1.5% per level", "레벨당 에너지 +2": "+2 energy per level", "마당발": "Social Butterfly", "마스크": "Mask", "매월": "Monthly", "매월 {n}일": "Monthly on day {n}", "매일": "Daily", "매주 (요일 선택)": "Weekly (pick days)", "매주 {d}": "Every {d}", "머리띠": "Headband", "머리색": "Hair color", "며칠마다": "Every few days", "모두 지우기": "Erase everything", "모든 스탯을 레벨 5 이상으로 올려요": "Raise all stats to level 5 or higher", "모든 스탯의 감소 유예를 오늘부터 다시 시작해요. 유예 기간 동안 줄어들지 않아요.": "Restarts the decay grace period for all stats from today. Stats won't decrease during the grace period.", "모은 칭호 ": "Titles collected: ", "모자": "Hats", "모험 {n}일째": "Adventure day {n}", "목도리": "Scarf", "미보유": "Not owned", "미용실": "Salon", "미용실·염색": "Salon & Dye", "민트 염색": "Mint dye", "반년의 기적": "Half-Year Miracle", "반바지": "Shorts", "반복": "Repeat", "반복 퀘스트": "Repeating quests", "밝은": "Light", "백업 코드": "Backup code", "백업 코드가 올바르지 않아요.": "The backup code is not valid.", "백업 코드가 올바르지 않아요. 전체를 다시 붙여넣어 주세요.": "The backup code is not valid. Please paste the whole code again.", "백업 코드를 여기에 붙여넣거나 파일을 불러오세요": "Paste your backup code here, or load a file", "백업하기": "Back up", "백전노장": "Battle-Hardened", "백팩": "Backpack", "번 골드": "Gold earned", "번 골드는 지금 완료 표시된 퀘스트 기준이에요. 쓴 골드와 쓰러진 횟수는 기록 기능이 생긴 뒤부터 쌓여요.": "Earned gold is based on quests currently marked done. Gold spent and times fainted are counted from when the log feature was added.", "베이지": "Beige", "베테랑": "Veteran", "보라 염색": "Purple dye", "보상을 삭제했어요.": "Reward deleted.", "보상을 수정했어요: ": "Reward updated: ", "보상을 추가했어요: ": "Reward added: ", "보유": "Owned", "보유 {n}개": "Owned: {n}", "보조 · 경험치 +10%": "Secondary · XP +10%", "보조 스탯 (경험치 +10%)": "Secondary stat (XP +10%)", "보통": "Normal", "복사": "Copy", "복사하지 못했어요. 위 글자를 직접 선택해서 복사해 주세요.": "Couldn't copy. Please select the text above and copy it manually.", "복사했어요. 메모장 같은 곳에 붙여넣어 보관하세요.": "Copied. Paste it somewhere safe, like a notes app.", "복원": "Restore", "복원하기": "Restore from backup", "복원하지 못했어요. 브라우저 저장소를 쓸 수 없어요.": "Couldn't restore. Browser storage isn't available.", "복원할 백업 코드": "Backup code to restore", "복원했어요. 다시 불러오는 중...": "Restored. Reloading...", "부츠": "Boots", "분홍": "Pink", "비니": "Beanie", "빨강": "Red", "뾰족": "Spiky", "사교계의 별": "Star of Society", "사용": "Use", "살림꾼": "Homemaker", "상의": "Tops", "상점": "Shop", "상점 열기, 골드 {n}": "Open shop, {n} gold", "상점 할인 {n}%": "Shop discount {n}%", "상점에서 구입하면 여기에 보관돼요.": "Items you buy in the shop are kept here.", "상점에서 처음 물건을 사요": "Buy something in the shop for the first time", "새 퀘스트": "New quest", "생활의 달인": "Life Master", "선글라스": "Sunglasses", "선택하세요": "Choose one", "소모품": "Consumables", "소모품이 없어요.": "No consumables.", "소품": "Accessories", "수련생": "Apprentice", "수정을 취소했어요.": "Edit canceled.", "쉬움": "Easy", "스탯": "Stats", "스탯 오각형 차트: ": "Stat pentagon chart: ", "슬랙스": "Slacks", "슬리퍼": "Slippers", "습관의 힘": "Power of Habit", "시작일": "Start date", "신발": "Shoes", "신발가게": "Shoe Store", "쓰러졌어요! 레벨과 골드가 줄었습니다": "You fainted! You lost a level and some gold", "쓰러진 횟수": "Times fainted", "쓴 골드": "Gold spent", "아직 가진 아이템이 없어요.": "You don't have any items yet.", "아직 보상이 없어요. 아래에서 직접 만들어 보세요.": "No rewards yet. Create your own below.", "아직 사용 안 함": "Not used yet", "아직 없음": "None yet", "아직 완료할 수 없는 날이에요": "You can't complete quests for this day yet", "안경": "Glasses", "안경점": "Optician", "앞머리 커트": "Bangs cut", "앞머리가 자랐어요.": "Your bangs grew out.", "야구모자": "Baseball cap", "약국·스파": "Pharmacy & Spa", "어려움": "Hard", "얼굴": "Face", "없음": "None", "에너지 {a} / {b}": "Energy {a} / {b}", "연속 달성": "Current streak", "염색": "Dye", "염색은 30일 동안 유지돼요. 지나면 원래 머리색으로 돌아오고, 다른 색으로 다시 염색할 수도 있어요.": "Dye lasts 30 days. After that your hair returns to its original color, and you can dye it again in another color.", "염색이 빠졌어요. 원래 머리색으로 돌아왔어요.": "Your dye faded. Your original hair color is back.", "영웅": "Hero", "예정": "upcoming", "오늘": "Today", "오렌지 염색": "Orange dye", "옷 색은 캐릭터 카드에서 고른 상의 색이 그대로 적용돼요.": "Clothes use the top color you picked on your character card.", "옷 색은 캐릭터 카드에서 고른 상의·하의 색이 그대로 적용돼요.": "Clothes use the top and bottom colors you picked on your character card.", "옷 색은 캐릭터 카드에서 고른 하의 색이 그대로 적용돼요.": "Clothes use the bottom color you picked on your character card.", "옷 종류": "Clothing type", "옷가게": "Clothing Store", "와이셔츠": "Dress shirt", "와인 염색": "Wine dye", "완료한 퀘스트": "Quests completed", "완료한 퀘스트는 날짜를 바꿀 수 없어요. 완료를 취소하면 바꿀 수 있어요.": "Completed quests can't change date. Undo the completion to change it.", "완료할 때마다 캐릭터·{s} 경험치 +{x}": "Each completion: character & {s} XP +{x}", "왕관": "Crown", "왕관을 쓴 자": "Crowned One", "외형": "Looks", "외형 아이템이 없어요.": "No look items.", "요일": "Weekdays", "운동화": "Sneakers", "원래대로": "Reset", "월별 달성률": "Monthly completion rates", "유지 중 · 남은 {n}일": "Active · {n} day{pl} left", "은발 (탈색)": "Silver (bleached)", "이 날만": "This day only", "이 날의 퀘스트가 없어요. 위의 ＋ 버튼으로 첫 퀘스트를 추가해 보세요.": "No quests for this day. Tap the ＋ button above to add your first quest.", "이름을 입력해 주세요.": "Please enter a name.", "이번 달 달성률": "This month's rate", "이번 주 달성률": "This week's rate", "인벤토리 열기": "Open inventory", "일어서는 자": "Back on Your Feet", "입어보기": "Try on", "입어보는 중": "Trying on", "입어보는 중: {a}": "Trying on: {a}", "작심삼일 돌파": "Beat the 3-Day Slump", "잠김": "Locked", "잡화점": "General Store", "잡화점에서 왕관을 사요": "Buy a crown at the General Store", "장발": "Long hair", "장착": "Equip", "저장": "Save", "저장을 시도했어요. 파일이 안 생기면 \"복사\"를 이용해 주세요.": "Tried to save. If no file appears, use \"Copy\".", "저장을 시도했어요. 파일이 안 생기면 \\\"복사\\\"를 이용해 주세요.": "Tried to save. If no file appears, use \"Copy\".", "저장을 취소했어요.": "Save canceled.", "적음 ": "Less ", "전설": "Legend", "전체 완료": "Total completed", "전체 초기화": "Reset everything", "정말 모두 지울까요? 되돌릴 수 없어요.": "Really erase everything? This cannot be undone.", "정장 재킷": "Suit jacket", "주 · 경험치 +20%": "Primary · XP +20%", "주 스탯 (경험치 +20%)": "Primary stat (XP +20%)", "주 스탯과 보조 스탯을 모두 골라 주세요.": "Please choose both a primary and a secondary stat.", "주황": "Orange", "줄어들고 있는 스탯이 없어요.": "No stats are decreasing.", "지금 기록을 이 백업으로 덮어써요. 계속할까요?": "This will overwrite your current data with this backup. Continue?", "지금은 필요 없어요 (오늘 모든 스탯이 활동 중)": "Not needed now (all stats are active today)", "짙은": "Dark", "착용": "Wear", "착용 중": "Wearing", "처음 분배로": "Reset points", "처음 쓰러졌다가 다시 일어나요": "Faint for the first time and get back up", "처음부터 다시": "Start over", "철인": "Ironman", "첫 쇼핑": "First Purchase", "첫걸음": "First Step", "청바지": "Jeans", "청색": "Denim", "초기화하지 못했어요.": "Couldn't reset.", "초기화했어요. 다시 불러오는 중...": "Reset done. Reloading...", "초록": "Green", "최고 연속 기록": "Best streak", "최근 12주": "Last 12 weeks", "최근 12주 동안 하루에 완료한 퀘스트 수. 진할수록 많이 완료한 날이에요.": "Quests completed per day over the last 12 weeks. Darker means more.", "최근 30일 동안 완료한 퀘스트가 없어요.": "No quests completed in the last 30 days.", "최근 30일 완료": "Completed in last 30 days", "추가": "Add", "축구 유니폼": "Soccer jersey", "취소": "Cancel", "치마": "Skirt", "칭호 획득: {a}": "Title earned: {a}", "카키": "Khaki", "캐릭터": "Character", "캐릭터 Lv.": "Character Lv.", "캐릭터 레벨 {n} 달성": "Reach character level {n}", "캐릭터와 모든 기록을 지우고 새로 시작해요. 먼저 백업해 두세요.": "Erases your character and all records and starts fresh. Back up first.", "퀘스트 마스터": "Quest Master", "퀘스트 수정": "Edit quest", "퀘스트를 처음 완료해요": "Complete a quest for the first time", "퀘스트를 총 {n}개 완료해요": "Complete {n} quests in total", "퀘스트를 추가했어요": "Quest added", "태닝": "Tan", "테스트 v": "Test v", "테스트 버전 v": "Test version v", "트레이닝 바지": "Track pants", "파랑": "Blue", "파마": "Perm", "파마가 풀렸어요.": "Your perm wore off.", "파마는 90일, 앞머리 커트는 30일 유지돼요. 묶는 머리 같은 기본 헤어 스타일은 캐릭터 카드에서 무료로 바꿀 수 있어요.": "Perms last 90 days and bangs cuts last 30 days. Basic hairstyles like tied-up hair can be changed for free on your character card.", "파마는 90일, 앞머리 커트와 염색은 30일 유지돼요. 지나면 원래대로 돌아와요. 기본 헤어 스타일과 머리색은 캐릭터 카드에서 무료로 바꿀 수 있어요.": "Perms last 90 days; bangs cuts and dyes last 30 days. After that it reverts. Basic hairstyles and hair colors can be changed for free on your character card.", "파일 불러오기": "Load file", "파일로 저장": "Save as file", "파일로 저장하지 못했어요. \"복사\"를 이용해 주세요.": "Could not save as a file. Use \"Copy\" instead.", "파일로 저장하지 못했어요. \\\"복사\\\"를 이용해 주세요.": "Could not save as a file. Use \"Copy\" instead.", "파일로 저장했어요.": "Saved as a file.", "파일을 불러왔어요. \"복원\"을 눌러 주세요.": "File loaded. Press \"Restore\".", "파일을 불러왔어요. \\\"복원\\\"을 눌러 주세요.": "File loaded. Press \"Restore\".", "파일을 읽지 못했어요.": "Could not read the file.", "파일이 너무 커요.": "The file is too large.", "패딩": "Puffer jacket", "평정심": "Composure", "포니테일": "Ponytail", "피부": "Skin", "핑크 염색": "Pink dye", "하루 에너지 {n}": "Daily energy {n}", "하의": "Bottoms", "학자": "Scholar", "한 번만": "Once", "해당 퀘스트 없음": "No quests", "해제": "Remove", "헤드폰": "Headphones", "헤어": "Hair", "현자": "Sage", "활동이 없어 경험치 감소: ": "No activity, XP decreased: ", "회색": "Gray", "후드티": "Hoodie", "휴식권": "Rest Pass", "휴식권을 사용했어요. {n}일간 스탯이 줄어들지 않아요.": "Used a Rest Pass. Your stats won't decrease for {n} days.", "흰색": "White", "🔥 {s} 연속 달성! 보너스 +{g} 골드": "🔥 {s} streak! Bonus +{g} gold", "🔥 연속 {n}일째": "🔥 Day {n} streak", "체력": "Stamina", "내공": "Intellect", "생활": "Lifestyle", "관계": "Social", "멘탈": "Resilience", "게이밍 캘린더": "Gaming Calendar", "가게 목록": "Shops", "가게 상품": "Shop items", "가격": "Price", "가격 (골드)": "Price (gold)", "기록 내용": "Log contents", "기록 종류": "Log sections", "다음 달": "Next month", "달력": "Calendar", "보상 이름": "Reward name", "새 보상 (예: 커피 한 잔)": "New reward (e.g. a cup of coffee)", "이전 달": "Previous month", "캐릭터 상태": "Character status", "캐릭터 수정": "Edit character", "캐릭터 이름": "Character name", "캐릭터 이름 (1~12자)": "Character name (1-12 characters)", "퀘스트": "Quests", "퀘스트 이름": "Quest name", "가격 기준: 한 달 꾸준히 하면 약 1,500골드, 실제 월 실수령액 정도로 봐요. 예) 커피 한 잔 3, 영화 7, 외식 15, 새 게임 35": "Price guide: a steady month earns about 1,500 gold, roughly a real monthly take-home pay. e.g. coffee 3, movie 7, dining out 15, new game 35", "닫기": "Close", "모험 시작": "Start adventure", "모험을 시작할 캐릭터를 골라 주세요.": "Choose the character who will go on the adventure.", "상점 가기": "Go to shop", "수정 취소": "Cancel edit", "인벤토리": "Inventory", "요약": "Summary", "칭호": "Titles", "캐릭터 만들기": "Create your character", "＋ 새 퀘스트 추가": "＋ Add new quest", "설정": "Settings", "언어": "Language", "반복 퀘스트 삭제": "Delete repeating quest", "\"{x}\"는 반복 퀘스트예요. 어떻게 지울까요?": "\"{x}\" is a repeating quest. How do you want to delete it?", "이 날만 삭제": "Delete this day only", "이 날부터 모두 삭제": "Delete this day and all after", "전부 삭제": "Delete all occurrences", "이 날의 퀘스트만 삭제했어요": "Deleted the quest for this day only", "이 날부터의 퀘스트를 삭제했어요": "Deleted the quest from this day on", "종료일 (선택)": "End date (optional)", "기간": "Duration", "{n}일간": "For {n} days", "기간 없음": "No end", "{d}까지": "until {d}", "종료일은 시작일보다 빠를 수 없어요": "The end date can't be before the start date", "알림 없음": "No reminder", "정각에": "At start time", "10분 전": "10 min before", "30분 전": "30 min before", "1시간 전": "1 hour before", "알림": "Reminder", "시간 (선택)": "Time (optional)", "시작 시간": "Start time", "종료 시간": "End time", "시간 지우기": "Clear time", "시작 시간을 먼저 정해 주세요": "Set a start time first", "종료 시간은 시작 시간보다 늦어야 해요": "The end time must be after the start time", "퀘스트 알림": "Quest reminder", "알림 설정": "Notifications", "알림이 잘 동작해요!": "Notifications are working!", "이 기기는 알림을 지원하지 않아요": "This device doesn't support notifications", "알림 허용됨 · 테스트 알림 보내기": "Notifications on · Send a test", "알림이 차단돼 있어요 (기기 설정에서 허용해 주세요)": "Notifications are blocked (allow them in your device settings)", "알림 켜기": "Turn on notifications", "시간을 정한 퀘스트는 알림 시간이 되면 알려 줘요. 앱이 열려 있거나 백그라운드에서 실행 중일 때만 울려요.": "Quests with a time will remind you at the set time. Reminders only work while the app is open or running in the background.", "캘린더로 내보내기": "Export to calendar", "퀘스트를 .ics 파일로 내보내 구글·애플·아웃룩 캘린더에서 열 수 있어요. 반복, 종료일, 삭제한 날, 시간, 알림이 함께 담겨요. 기한 없는 퀘스트는 포함되지 않아요.": "Export your quests as an .ics file to open in Google, Apple or Outlook Calendar. Repeats, end dates, deleted days, times and reminders are included. No-deadline quests are not included.", ".ics 내보내기": "Export .ics", "내보낼 퀘스트가 없어요.": "No quests to export.", "{n}개 퀘스트를 내보냈어요.": "Exported {n} quest{pl}.", "파일로 저장하지 못했어요.": "Could not save the file.", "메모 (선택)": "Memo (optional)", "메모": "Memo", "퀘스트 검색": "Search quests", "이름이나 메모로 검색": "Search by name or memo", "검색": "Search", "전체": "All", "진행 중": "Open", "끝난 것": "Finished", "이동": "Go", "검색 결과가 없어요.": "No quests found.", "월간": "Month", "주간": "Week", "보기": "View", "이전 주": "Previous week", "다음 주": "Next week", "종일": "All day", "{m}월 {a}일 – {b}일": "{ms} {a} – {b}", "일간": "Day", "이전 날": "Previous day", "다음 날": "Next day", "여러 날에 걸친 퀘스트": "Multi-day quests", "{a}부터 {b}까지": "{a} to {b}", "마지막 날 (선택)": "Last day (optional)"};
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const _t=(k,v)=>{let s=LANG==='en'&&EN[k]!=null?EN[k]:k;if(v){v={...v};if(v.m!=null){v.mn=MON[v.m-1];v.ms=v.mn.slice(0,3)}if(v.n!=null)v.pl=v.n===1?'':'s';s=s.replace(/\{(\w+)\}/g,(m,n)=>v[n]!=null?v[n]:m)}return s};
 const setLang=l=>{try{localStorage.setItem('gaming-calendar-lang',l)}catch(e){}location.reload()};
@@ -319,7 +350,7 @@ function repeats(t,d){
 }
 const doneDateOf=t=>Object.keys(S.done).find(k=>(S.done[k]||[]).includes(t.id))||null;
 // 기한 없는 퀘스트: 완료 전엔 어느 날짜에서든 목록에 보이고(달성률·점에는 미포함), 완료하면 완료한 날에 기록됨
-const appears=(t,d)=>t.type==='daily'?repeats(t,d):t.type==='anytime'?doneDateOf(t)===d:t.date===d;
+const appears=(t,d)=>t.type==='daily'?repeats(t,d):t.type==='anytime'?doneDateOf(t)===d:t.edate?(d>=t.date&&d<=t.edate):t.date===d;
 const everyDay=t=>t.type==='daily'&&(!t.rep||t.rep.k==='day');
 function repText(t){
   const r=t.rep||{k:'day'};
@@ -329,7 +360,7 @@ function repText(t){
   return _t('매일');
 }
 const dayTasks=d=>S.tasks.filter(t=>appears(t,d));
-const isDone=(t,d)=>(S.done[d]||[]).includes(t.id);
+const isDone=(t,d)=>t.type==='todo'&&t.edate?!!doneDateOf(t):(S.done[d]||[]).includes(t.id); // 여러 날 퀘스트는 한 번만 완료
 const mult=st=>st&&S.ch&&st===S.ch.main?1.2:st&&S.ch&&st===S.ch.sub?1.1:1;
 const xpOf=(df,st)=>r1(df*mult(st)*xpBonus());
 // 연속 달성 보너스: 1주 / 4주 / 6개월 / 1년 연속 달성 시 보너스 골드 (한 번)
@@ -349,8 +380,31 @@ const streakBefore=d=>{let n=0,x=addDays(d,-1);while(cntOn(x)>0){n++;x=addDays(x
   save();
 })();
 
+const remAt=(t,d)=>{if(!t.time||t.rem==null)return null;const [h,m]=t.time.split(':').map(Number);return new Date(d+'T00:00:00').getTime()+(h*60+m-t.rem)*60000};
+function notify(title,body){
+  toast(title+' · '+body,5000);
+  try{
+    if(!('Notification' in window)||Notification.permission!=='granted')return;
+    const direct=()=>{try{new Notification(title,{body})}catch(e){}};
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{if(r&&r.showNotification)r.showNotification(title,{body,icon:'icon-192.png'});else direct()}).catch(direct);
+    else direct();
+  }catch(e){}
+}
+function checkReminders(){
+  if(!S.ch)return;
+  const now=Date.now(),day=iso(new Date());S.nt=S.nt||{};let ch=false;
+  Object.keys(S.nt).forEach(k=>{if(k.slice(0,10)<addDays(day,-2)){delete S.nt[k];ch=true}});
+  dayTasks(day).forEach(t=>{
+    if(isDone(t,day)||(t.edate&&t.date!==day))return;const at=remAt(t,day);if(at==null||now<at)return;
+    const key=day+'|'+t.id;if(S.nt[key])return;
+    const st=new Date(day+'T00:00:00').getTime()+(+t.time.slice(0,2)*60+ +t.time.slice(3))*60000;
+    S.nt[key]=1;ch=true;
+    if(now<=st+2*3600000)notify(_t('퀘스트 알림'),t.title+' ('+t.time+')');
+  });
+  if(ch)save();
+}
 function spend(n){S.log=S.log||{spent:0,deaths:0};S.log.spent+=n}
-function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)}
+function toast(m,ms){const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),ms||1800)}
 function gainStat(k,xp){
   const c=S.ch;let L=c.stats[k],x=(c.sxp[k]||0)+xp,up=0;
   while(L<STAT_MAX&&x>=sNeed(L)){x-=sNeed(L);L++;up++}
@@ -383,6 +437,7 @@ function applyAward(a,sign){
   }
 }
 function toggle(id){
+  {const t0=S.tasks.find(x=>x.id===id);if(t0&&t0.edate){const d0=doneDateOf(t0);if(d0&&d0!==sel){const old=sel;sel=d0;toggle(id);sel=old;render();return}}}
   const t=S.tasks.find(x=>x.id===id),a=S.done[sel]=S.done[sel]||[],i=a.indexOf(id),key=sel+'|'+id;
   S.aw=S.aw||{};
   if(i<0){
@@ -462,6 +517,40 @@ function dyeTick(){
   if(ch)save();
   if(gone)setTimeout(()=>toast(gone),300);
 }
+let dvLast=null;let vmode='month';try{{const vv=localStorage.getItem('gaming-calendar-vm');if(vv==='week'||vv==='day')vmode=vv}}catch(e){}
+const wkStart=()=>{const d=new Date(sel+'T00:00:00');d.setDate(d.getDate()-d.getDay());return iso(d)};
+function weekTitle(){const a=wkStart(),da=new Date(a+'T00:00:00'),db=new Date(addDays(a,6)+'T00:00:00');return da.getMonth()===db.getMonth()?_t('{m}월 {a}일 – {b}일',{m:da.getMonth()+1,a:da.getDate(),b:db.getDate()}):fmtMD(da.getMonth()+1,da.getDate())+' – '+fmtMD(db.getMonth()+1,db.getDate())}
+function weekHtml(){
+  const a=wkStart();let h='';
+  const byT=(x,y)=>{const p=x.time||'99:99',q2=y.time||'99:99';return p<q2?-1:p>q2?1:0};
+  for(let i=0;i<7;i++){
+    const k=addDays(a,i),d=new Date(k+'T00:00:00'),ts=dayTasks(k).slice().sort(byT),n=ts.filter(t=>isDone(t,k)).length;
+    h+=`<div class="wday${k===sel?' sel':''}${k===todayIso?' today':''}" data-d="${k}" role="button" tabindex="0" aria-pressed="${k===sel}" aria-label="${fmtMD(d.getMonth()+1,d.getDate())}${ts.length?_t(', 퀘스트 {t}개 중 {n}개 완료',{t:ts.length,n}):''}"><div class="wh"><b>${WD[i]}</b><span>${fmtMD(d.getMonth()+1,d.getDate())}</span>${ts.length?`<small>${n}/${ts.length}</small>`:''}</div><div class="wl2">${ts.length?ts.map((t,ix)=>`<div class="wi${isDone(t,k)?' done':''}" style="--c:${SC[t.stat]||'var(--mute)'}"><span class="wt">${t.time?t.time:(ix===0||ts[ix-1].time?_t('종일'):'')}</span><span class="wn">${esc(t.title)}</span></div>`).join(''):'<div class="we">–</div>'}</div></div>`;
+  }
+  return h;
+}
+const DVH=44,toMin=tm=>+tm.slice(0,2)*60+ +tm.slice(3);
+const timedOn=(t,k)=>t.time&&(!t.edate||t.date===k);
+function dayTitle(){const d=new Date(sel+'T00:00:00');return fmtMD(d.getMonth()+1,d.getDate())+' '+WDL(d.getDay())}
+function dvStart(){
+  const ts=dayTasks(sel).filter(t=>timedOn(t,sel)),f=ts.length?Math.min(...ts.map(t=>toMin(t.time)))/60:(sel===todayIso?new Date().getHours():8);
+  return Math.max(0,(Math.floor(f)-1)*DVH);
+}
+function dayHtml(){
+  const k=sel,ts=dayTasks(k),timed=ts.filter(t=>timedOn(t,k)),all=ts.filter(t=>!timedOn(t,k));
+  const ev=timed.map(t=>{const a=toMin(t.time);let e=t.etime?toMin(t.etime):a+30;if(e<=a)e=a+30;return{t,s:a,e:Math.min(e,1440)}}).sort((x,y)=>x.s-y.s||x.e-y.e);
+  const out=[];let cl=[],ends=[],cmax=0;
+  const flush=()=>{const n=ends.length;cl.forEach(c=>c.n=n);out.push(...cl);cl=[];ends=[]};
+  ev.forEach(x=>{if(cl.length&&x.s>=cmax)flush();let ln=ends.findIndex(e=>e<=x.s);if(ln<0){ln=ends.length;ends.push(0)}ends[ln]=x.e;x.l=ln;cl.push(x);cmax=Math.max(cmax,x.e)});
+  flush();
+  const chk=(t,d)=>`<button type="button" class="dvc" data-dc="${t.id}" aria-label="${esc(_t('{x} 완료 토글',{x:t.title}))}" aria-pressed="${d}">${d?CHECK:''}</button>`;
+  const blocks=out.map(x=>{const t=x.t,d=isDone(t,k),h=Math.max((x.e-x.s)/60*DVH-2,24);
+    return `<div class="dvb1${d?' done':''}" style="top:${x.s/60*DVH}px;height:${h}px;left:${x.l/x.n*100}%;width:${100/x.n}%;--c:${SC[t.stat]||'var(--mute)'}" data-de="${t.id}" role="button" tabindex="0">${chk(t,d)}<div class="dvt"><small>${t.time}${t.etime?'–'+t.etime:''}</small><b>${esc(t.title)}</b></div></div>`}).join('');
+  let hours='';for(let h=0;h<24;h++)hours+=`<div class="dvh" data-hr="${h}" style="top:${h*DVH}px;height:${DVH}px"><span class="dvl">${String(h).padStart(2,'0')}:00</span></div>`;
+  let now='';if(k===todayIso){const n=new Date();now=`<div class="dvn" style="top:${(n.getHours()*60+n.getMinutes())/60*DVH}px"></div>`}
+  const chips=all.length?all.map(t=>{const d=isDone(t,k);return `<div class="dvch${d?' done':''}" style="--c:${SC[t.stat]||'var(--mute)'}" data-de="${t.id}" role="button" tabindex="0">${chk(t,d)}<span>${esc(t.title)}</span></div>`}).join(''):'<small class="we">–</small>';
+  return `<div class="dvad"><span class="dvlab">${_t('종일')}</span><div class="dvchs">${chips}</div></div><div class="dvs" id="dvs"><div class="dvg" style="height:${24*DVH}px">${hours}<div class="dvb">${blocks}${now}</div></div></div>`;
+}
 function render(){dyeTick();
   const p=S.p;
   pt.innerHTML=S.ch?avatar(S.ch,76):'';
@@ -491,40 +580,44 @@ function render(){dyeTick();
     const dots=shown.slice(0,5).map(t=>`<span class="dot${isDone(t,k)?' f':''}" style="--c:${SC[t.stat]||'#9aa3cc'}"></span>`).join('')+(shown.length>5?`<span class="more">+${shown.length-5}</span>`:'');
     h+=`<button class="day${d.getMonth()!==view.getMonth()?' out':''}${k===todayIso?' today':''}${k===sel?' sel':''}" data-d="${k}" aria-pressed="${k===sel}" ${k===todayIso?'aria-current="date"':''} aria-label="${fmtMD(d.getMonth()+1,d.getDate())}${ts.length?_t(', 퀘스트 {t}개 중 {n}개 완료',{t:ts.length,n}):''}"><span class="n">${d.getDate()}</span>${ts.length&&n===ts.length?'<span class="full" aria-hidden="true">'+CHECK+'</span>':''}<span class="dots">${dots}</span></button>`;
   }
-  cal.innerHTML=h;
+  if(vmode==='day'){const old=document.getElementById('dvs'),st0=old&&dvLast===sel?old.scrollTop:null;cal.className='dv';cal.innerHTML=dayHtml();mt.textContent=dayTitle();mt.style.fontSize='19px';document.getElementById('dvs').scrollTop=st0!=null?st0:dvStart();dvLast=sel}else if(vmode==='week'){dvLast=null;cal.className='wk';cal.innerHTML=weekHtml();mt.textContent=weekTitle();mt.style.fontSize='19px'}else{dvLast=null;cal.className='grid';cal.innerHTML=h;mt.style.fontSize=''}
+  document.querySelectorAll('[data-vm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vm===vmode));
+  prev.setAttribute('aria-label',vmode==='day'?_t('이전 날'):vmode==='week'?_t('이전 주'):_t('이전 달'));next.setAttribute('aria-label',vmode==='day'?_t('다음 날'):vmode==='week'?_t('다음 주'):_t('다음 달'));
   const sd=new Date(sel+'T00:00:00'),ts=dayTasks(sel),dn=ts.filter(t=>isDone(t,sel)).length;
   dh.innerHTML=`<span class="dnum">${fmtMD(sd.getMonth()+1,sd.getDate())}</span><span class="wd">${WDL(sd.getDay())}</span>${sel===todayIso?('<span class="badge">'+_t("오늘")+'</span>'):''}`;
   prog.innerHTML=ts.length?`<div class="pb"><i style="width:${dn/ts.length*100}%"></i></div><span>${_t('{a} / {b} 완료',{a:dn,b:ts.length})}</span>`:'';
   {const sb=streakBefore(todayIso),dn0=cntOn(todayIso)>0,day=sb+1,nx=Object.keys(SKB).map(Number).find(x=>x>=day+(dn0?1:0));
    skc.innerHTML=sel===todayIso&&(sb>0||dn0)?`<b>${_t('🔥 연속 {n}일째',{n:day})}</b>${nx?_t(' · {s}({n}일) 연속 달성 시 +{g} 골드',{s:SKN[nx],n:nx,g:SKB[nx]}):''}`:'';}
-  const card=t=>{const d=isDone(t,sel);return `<div class="task${d?' done':''}${editId===t.id?' editing':''}" style="--c:${SC[t.stat]||'var(--mute)'}"><button class="chk" data-c="${t.id}" aria-label="${esc(_t('{x} 완료 토글',{x:t.title}))}" aria-pressed="${d}">${d?CHECK:''}</button><div class="t">${esc(t.title)}<div class="meta">${t.stat?`<span class="tg">${_t(t.stat)}</span>`:''}<span>+${fmt(xpOf(t.df,t.stat))} XP</span><span>⚡${t.df}</span>${t.type==='daily'?`<span>${repText(t)}</span>`:t.type==='anytime'?('<span>'+_t("기한 없음")+'</span>'):''}</div></div><button class="del" data-e="${t.id}" aria-label="${esc(_t('{x} 수정',{x:t.title}))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 13.5l.7-3.2 7.6-7.6a1.4 1.4 0 012 2l-7.6 7.6-2.7 1.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="del" data-x="${t.id}" aria-label="${esc(_t('{x} 삭제',{x:t.title}))}">✕</button></div>`};
-  const dl=ts.filter(t=>t.type==='daily'),aw0=S.tasks.filter(t=>t.type==='anytime'&&(!doneDateOf(t)||isDone(t,sel))),td=ts.filter(t=>t.type!=='daily'&&t.type!=='anytime');
-  list.innerHTML=ts.length||aw0.length?(dl.length?('<h3 class="grp">'+_t("반복 퀘스트")+'</h3>')+dl.map(card).join(''):'')+(td.length?('<h3 class="grp">'+_t("이 날만")+'</h3>')+td.map(card).join(''):'')+(aw0.length?('<h3 class="grp">'+_t("기한 없는 퀘스트")+'</h3>')+aw0.map(card).join(''):''):('<div class="empty">'+_t("이 날의 퀘스트가 없어요. 위의 ＋ 버튼으로 첫 퀘스트를 추가해 보세요.")+'</div>');
+  const card=t=>{const d=isDone(t,sel);return `<div class="task${d?' done':''}${editId===t.id?' editing':''}" style="--c:${SC[t.stat]||'var(--mute)'}"><button class="chk" data-c="${t.id}" aria-label="${esc(_t('{x} 완료 토글',{x:t.title}))}" aria-pressed="${d}">${d?CHECK:''}</button><div class="t">${esc(t.title)}<div class="meta">${t.stat?`<span class="tg">${_t(t.stat)}</span>`:''}<span>+${fmt(xpOf(t.df,t.stat))} XP</span><span>⚡${t.df}</span>${t.edate?`<span>${fmtMD(+t.date.slice(5,7),+t.date.slice(8))} – ${fmtMD(+t.edate.slice(5,7),+t.edate.slice(8))}</span>`:''}${t.time?`<span>🕐 ${t.time}${t.etime?'–'+t.etime:''}</span>`:''}${t.type==='daily'?`<span>${repText(t)}${t.until?' · '+_t('{d}까지',{d:fmtMD(+t.until.slice(5,7),+t.until.slice(8))}):''}</span>`:t.type==='anytime'?('<span>'+_t("기한 없음")+'</span>'):''}</div>${t.memo?`<div class="memo">${esc(t.memo)}</div>`:''}</div><button class="del" data-e="${t.id}" aria-label="${esc(_t('{x} 수정',{x:t.title}))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2.5 13.5l.7-3.2 7.6-7.6a1.4 1.4 0 012 2l-7.6 7.6-2.7 1.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button><button class="del" data-x="${t.id}" aria-label="${esc(_t('{x} 삭제',{x:t.title}))}">✕</button></div>`};
+  const byT=(a,b)=>{const x=a.time||'99:99',y=b.time||'99:99';return x<y?-1:x>y?1:0};
+  const dl=ts.filter(t=>t.type==='daily').sort(byT),aw0=S.tasks.filter(t=>t.type==='anytime'&&(!doneDateOf(t)||isDone(t,sel))),td=ts.filter(t=>t.type!=='daily'&&t.type!=='anytime'&&!t.edate).sort(byT),sp=ts.filter(t=>t.type==='todo'&&t.edate).sort(byT);
+  list.innerHTML=ts.length||aw0.length?(dl.length?('<h3 class="grp">'+_t("반복 퀘스트")+'</h3>')+dl.map(card).join(''):'')+(sp.length?('<h3 class="grp">'+_t("여러 날에 걸친 퀘스트")+'</h3>')+sp.map(card).join(''):'')+(td.length?('<h3 class="grp">'+_t("이 날만")+'</h3>')+td.map(card).join(''):'')+(aw0.length?('<h3 class="grp">'+_t("기한 없는 퀘스트")+'</h3>')+aw0.map(card).join(''):''):('<div class="empty">'+_t("이 날의 퀘스트가 없어요. 위의 ＋ 버튼으로 첫 퀘스트를 추가해 보세요.")+'</div>');
   if(S.ch)drawOpts();
 }
 
-let q={stat:'내공',rep:'once',days:[],n:2,df:2,date:null};
+let q={stat:'내공',rep:'once',days:[],n:2,df:2,date:null,until:null,time:null,etime:null,rem:10};
 const qd=()=>q.date||sel; // 퀘스트 날짜: 직접 고르지 않으면 선택한 날짜를 따라가요
 let editId=null;
 function setEditUI(on){qdt.textContent=on?_t("퀘스트 수정"):_t("새 퀘스트");fsub.textContent=on?_t("저장"):_t("추가");f.classList.toggle('editing',on)}
-function resetForm(){editId=null;ti.value='';q={stat:(S.ch&&S.ch.main)||'내공',rep:'once',days:[],n:2,df:2,date:null};setEditUI(false);if(qdlg.open)qdlg.close();render()}
-function openAdd(){editId=null;ti.value='';q={stat:(S.ch&&S.ch.main)||'내공',rep:'once',days:[],n:2,df:2,date:null};setEditUI(false);render();qdlg.showModal();ti.focus()}
-addq.onclick=openAdd;
-qdlg.addEventListener('close',()=>{if(editId){editId=null;ti.value='';setEditUI(false);render()}}); // Esc·바깥 터치로 닫아도 수정 상태 해제
+function resetForm(){editId=null;ti.value='';qmemo.value='';q={stat:(S.ch&&S.ch.main)||'내공',rep:'once',days:[],n:2,df:2,date:null,until:null,time:null,etime:null,rem:10};setEditUI(false);if(qdlg.open)qdlg.close();render()}
+function openAdd(hh){editId=null;ti.value='';qmemo.value='';q={stat:(S.ch&&S.ch.main)||'내공',rep:'once',days:[],n:2,df:2,date:null,until:null,time:null,etime:null,rem:10};if(hh!=null)q.time=String(hh).padStart(2,'0')+':00';setEditUI(false);render();qdlg.showModal();ti.focus()}
+addq.onclick=()=>openAdd();
+qdlg.addEventListener('close',()=>{if(editId){editId=null;ti.value='';qmemo.value='';setEditUI(false);render()}}); // Esc·바깥 터치로 닫아도 수정 상태 해제
 function startEdit(id){
   const t=S.tasks.find(x=>x.id===id);if(!t)return;
   const r=t.rep||{k:'day'};
-  editId=id;ti.value=t.title;
-  q={stat:t.stat||'내공',rep:t.type==='todo'?'once':t.type==='anytime'?'any':r.k,days:[...(r.days||[])],n:r.n||2,df:t.df,date:t.type==='anytime'?null:(t.type==='todo'?(t.date||t.created):t.created)};
+  editId=id;ti.value=t.title;qmemo.value=t.memo||'';
+  q={stat:t.stat||'내공',rep:t.type==='todo'?'once':t.type==='anytime'?'any':r.k,days:[...(r.days||[])],n:r.n||2,df:t.df,until:t.type==='daily'?(t.until||null):t.type==='todo'?(t.edate||null):null,time:t.type==='anytime'?null:(t.time||null),etime:t.type==='anytime'?null:(t.etime||null),rem:t.rem==null?null:t.rem,date:t.type==='anytime'?null:(t.type==='todo'?(t.date||t.created):t.created)};
   if(q.rep==='week'&&!q.days.length)q.days=[wdOf(t.created)];
   setEditUI(true);render();if(!qdlg.open)qdlg.showModal();ti.focus();
 }
 fcancel.onclick=resetForm;
 function schedText(){
   const t=editId&&S.tasks.find(x=>x.id===editId),base=qd(),sd=new Date(base+'T00:00:00'),st=fmtMD(sd.getMonth()+1,sd.getDate());
-  if(q.rep==='once')return _t('{d} 하루만',{d:st});
+  const tmx=q.time?' · '+q.time+(q.etime?'–'+q.etime:''):'';
+  if(q.rep==='once')return (q.until&&q.until>base?_t('{a}부터 {b}까지',{a:st,b:fmtMD(+q.until.slice(5,7),+q.until.slice(8))}):_t('{d} 하루만',{d:st}))+tmx;
   if(q.rep==='any')return _t("날짜 없이 쌓아두는 할 일 · 완료한 날에 기록돼요");
-  return _t('{d}부터 {r}',{d:st,r:repText({created:base,rep:{k:q.rep,days:q.days,n:q.n}})});
+  return _t('{d}부터 {r}',{d:st,r:repText({created:base,rep:{k:q.rep,days:q.days,n:q.n}})})+(q.until?' · '+_t('{d}까지',{d:fmtMD(+q.until.slice(5,7),+q.until.slice(8))}):'')+tmx;
 }
 function subHtml(){
   let sub='';
@@ -534,10 +627,25 @@ function subHtml(){
 }
 const hintInner=()=>`${schedText()}<br>${_t('완료할 때마다 캐릭터·{s} 경험치 +{x}',{s:_t(q.stat),x:fmt(xpOf(q.df,q.stat))})}`;
 function dateLocked(){const t=editId&&S.tasks.find(x=>x.id===editId);return !!(t&&t.type==='todo'&&q.rep==='once'&&isDone(t,t.date))}
+function remHtml(){
+  if(!q.time)return '';
+  const R=[['',_t('알림 없음')],[0,_t('정각에')],[10,_t('10분 전')],[30,_t('30분 전')],[60,_t('1시간 전')]];
+  return `<label class="dlab">${_t('알림')}<select id="qrem">${R.map(([v,l])=>`<option value="${v}"${(q.rem==null?'':q.rem)===v?' selected':''}>${l}</option>`).join('')}</select></label>`;
+}
+function timeHtml(){
+  if(q.rep==='any')return '';
+  return `<div class="tmrow"><div>${_t('시간 (선택)')}</div><div class="tmin"><input type="time" id="qtime" value="${q.time||''}" aria-label="${_t('시작 시간')}"><span>–</span><input type="time" id="qetime" value="${q.etime||''}" aria-label="${_t('종료 시간')}"><button type="button" class="tclr" data-tc="1" aria-label="${_t('시간 지우기')}">✕</button></div></div><div id="qremwrap">${remHtml()}</div>`;
+}
+function untilHtml(){
+  if(q.rep==='any')return '';
+  if(q.rep==='once'&&dateLocked())return '';
+  const lab=q.rep==='once'?_t('마지막 날 (선택)'):_t('종료일 (선택)');
+  return `<div class="until"><label class="dlab">${lab}<input type="date" id="quntil" value="${q.until||''}" min="${qd()}"></label><div class="upre" role="group" aria-label="${_t('기간')}">${[3,7,14,30].map(n=>`<button type="button" data-up="${n}">${_t('{n}일간',{n})}</button>`).join('')}<button type="button" data-uc="1">${_t('기간 없음')}</button></div></div>`;
+}
 function dateHtml(){
   if(q.rep==='any')return '';
   const lk=dateLocked();
-  return `<label class="dlab">${q.rep==='once'?_t("날짜"):_t("시작일")}<input type="date" id="qdate" value="${qd()}"${lk?' disabled':''} required></label>`+(lk?('<div class="hint">'+_t("완료한 퀘스트는 날짜를 바꿀 수 없어요. 완료를 취소하면 바꿀 수 있어요.")+'</div>'):'');
+  return `<label class="dlab">${q.rep==='once'?_t("날짜"):_t("시작일")}<input type="date" id="qdate" value="${qd()}"${lk?' disabled':''} required></label>`+(lk?('<div class="hint">'+_t("완료한 퀘스트는 날짜를 바꿀 수 없어요. 완료를 취소하면 바꿀 수 있어요.")+'</div>'):'')+untilHtml()+timeHtml();
 }
 function drawOpts(){
   const R=[['once',_t("한 번만")],['any',_t("기한 없음")],['day',_t("매일")],['week',_t("매주 (요일 선택)")],['every',_t("며칠마다")],['month',_t("매월")]],DF=[[1,_t("쉬움")],[2,_t("보통")],[3,_t("어려움")]];
@@ -549,19 +657,29 @@ qopts.onchange=e=>{
   const id=e.target.id;
   if(id==='qrep'){q.rep=e.target.value;if(q.rep==='week'&&!q.days.length)q.days=[wdOf(sel)]}
   else if(id==='qdf')q.df=+e.target.value;
-  else if(id==='qdate'){q.date=e.target.value||null;qhint.innerHTML=hintInner();return} // 날짜 칸은 다시 그리지 않아요 (iOS 날짜 선택창 유지)
+  else if(id==='qdate'){q.date=e.target.value||null;qhint.innerHTML=hintInner();return}
+  else if(id==='qtime'){const was=q.time;q.time=e.target.value||null;if(q.time&&!was&&q.rem==null&&!q.remSet)q.rem=10;qremwrap.innerHTML=remHtml();qhint.innerHTML=hintInner();return}
+  else if(id==='qetime'){q.etime=e.target.value||null;qhint.innerHTML=hintInner();return}
+  else if(id==='qrem'){q.rem=e.target.value===''?null:+e.target.value;q.remSet=true;return}
+  else if(id==='quntil'){q.until=e.target.value||null;qhint.innerHTML=hintInner();return} // 날짜 칸은 다시 그리지 않아요 (iOS 날짜 선택창 유지)
   else return;
   qsub.innerHTML=subHtml(); // 선택 칸은 다시 그리지 않아요 (iOS에서 선택창이 다시 열렸다 닫히는 문제)
 };
 qopts.onclick=e=>{
   if(e.target.closest('select'))return;
-  const a=e.target.closest('[data-st]'),w=e.target.closest('[data-wd]'),n=e.target.closest('[data-nn]');
+  const a=e.target.closest('[data-st]'),w=e.target.closest('[data-wd]'),n=e.target.closest('[data-nn]'),u=e.target.closest('[data-up],[data-uc]'),tc=e.target.closest('[data-tc]');
+  if(tc){q.time=null;q.etime=null}
+  if(u)q.until=u.dataset.up?addDays(qd(),+u.dataset.up-1):null;
   if(a)q.stat=a.dataset.st;
   if(w){const i=+w.dataset.wd,has=q.days.includes(i);if(!has)q.days=[...q.days,i];else if(q.days.length>1)q.days=q.days.filter(x=>x!==i)}
   if(n)q.n=Math.min(30,Math.max(2,q.n+ +n.dataset.nn));
-  if(a||w||n)drawOpts(); // 칩·요일·간격 버튼을 눌렀을 때만 다시 그려요 (날짜·선택 칸은 그대로 둬요)
+  if(a||w||n||u||tc)drawOpts(); // 칩·요일·간격 버튼을 눌렀을 때만 다시 그려요 (날짜·선택 칸은 그대로 둬요)
 };
-cal.onclick=e=>{const b=e.target.closest('[data-d]');if(b){sel=b.dataset.d;render()}};
+cal.onclick=e=>{
+  const c=e.target.closest('[data-dc]');if(c){toggle(c.dataset.dc);return}
+  const de=e.target.closest('[data-de]');if(de){startEdit(de.dataset.de);return}
+  const hr=e.target.closest('[data-hr]');if(hr){openAdd(+hr.dataset.hr);return}
+  const b=e.target.closest('[data-d]');if(b){sel=b.dataset.d;render()}};
 list.onclick=e=>{
   const c=e.target.closest('[data-c]'),x=e.target.closest('[data-x]'),ed=e.target.closest('[data-e]');
   if(c)toggle(c.dataset.c);
@@ -586,22 +704,61 @@ function askDel(t){
   };
   deldlg.showModal();
 }
-prev.onclick=()=>{view.setMonth(view.getMonth()-1);render()};
-next.onclick=()=>{view.setMonth(view.getMonth()+1);render()};
+const shiftWeek=n=>{sel=addDays(sel,n*7);view=new Date(sel+'T00:00:00');view.setDate(1)};
+const shiftDay=n=>{sel=addDays(sel,n);view=new Date(sel+'T00:00:00');view.setDate(1)};
+prev.onclick=()=>{if(vmode==='day')shiftDay(-1);else if(vmode==='week')shiftWeek(-1);else view.setMonth(view.getMonth()-1);render()};
+next.onclick=()=>{if(vmode==='day')shiftDay(1);else if(vmode==='week')shiftWeek(1);else view.setMonth(view.getMonth()+1);render()};
+document.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>{vmode=b.dataset.vm;try{localStorage.setItem('gaming-calendar-vm',vmode)}catch(e){}if(vmode==='month'){view=new Date(sel+'T00:00:00');view.setDate(1)}render()});
+cal.onkeydown=e=>{if(e.key!=='Enter'&&e.key!==' ')return;if(e.target.matches('[data-de]')){e.preventDefault();startEdit(e.target.dataset.de);return}const b=e.target.closest('.wday');if(b){e.preventDefault();sel=b.dataset.d;render();const nb=cal.querySelector('.wday.sel');if(nb)nb.focus()}};
 document.getElementById('today').onclick=()=>{sel=todayIso;view=new Date();view.setDate(1);render()};
+let srf={stat:'',st:'all'};
+const endedT=t=>t.type==='anytime'?!!doneDateOf(t):t.type==='todo'?isDone(t,t.date):!!(t.until&&t.until<todayIso);
+function whenText(t){
+  if(t.type==='todo')return fmtMD(+t.date.slice(5,7),+t.date.slice(8))+(t.edate?' – '+fmtMD(+t.edate.slice(5,7),+t.edate.slice(8)):'');
+  if(t.type==='anytime'){const d=doneDateOf(t);return d?fmtMD(+d.slice(5,7),+d.slice(8)):_t('기한 없음')}
+  return repText(t)+(t.until?' · '+_t('{d}까지',{d:fmtMD(+t.until.slice(5,7),+t.until.slice(8))}):'');
+}
+function srView(){
+  const qs=srq.value.trim().toLowerCase();
+  const sc=[['',_t('전체')],...STATS.map(k=>[k,_t(k)])],st=[['all',_t('전체')],['open',_t('진행 중')],['done',_t('끝난 것')]];
+  srchips.innerHTML=sc.map(([v,l])=>`<button type="button" class="chip${srf.stat===v?' on':''}" data-sf="${v}" aria-pressed="${srf.stat===v}">${l}</button>`).join('')+'<span style="flex-basis:100%"></span>'+st.map(([v,l])=>`<button type="button" class="chip${srf.st===v?' on':''}" data-ss="${v}" aria-pressed="${srf.st===v}">${l}</button>`).join('');
+  const key=t=>t.type==='todo'?t.date:t.type==='anytime'?(doneDateOf(t)||'9999'):t.created;
+  const L=S.tasks.filter(t=>(!srf.stat||t.stat===srf.stat)&&(srf.st==='all'||(srf.st==='done')===endedT(t))&&(!qs||(t.title+' '+(t.memo||'')).toLowerCase().includes(qs))).sort((a,b)=>(endedT(a)-endedT(b))||(key(a)<key(b)?-1:key(a)>key(b)?1:0)).slice(0,100);
+  srres.innerHTML=L.length?L.map(t=>`<div class="sitem"><div class="st"><b>${esc(t.title)}</b><small>${t.stat?_t(t.stat)+' · ':''}${whenText(t)}${t.time?' · '+t.time:''}</small>${t.memo?`<small>${esc(t.memo)}</small>`:''}</div><button type="button" data-go="${t.id}">${_t('이동')}</button></div>`).join(''):'<div class="empty">'+_t('검색 결과가 없어요.')+'</div>';
+}
+function goTask(id){
+  const t=S.tasks.find(x=>x.id===id);if(!t)return;
+  let d=todayIso;
+  if(t.type==='todo')d=t.date;else if(t.type==='anytime')d=doneDateOf(t)||todayIso;else if(!appears(t,todayIso))d=t.created>todayIso?t.created:(t.until&&t.until<todayIso?t.until:todayIso);
+  sel=d;view=new Date(d+'T00:00:00');view.setDate(1);srdlg.close();render();
+}
+srb.onclick=()=>{srView();srdlg.showModal();srq.focus()};
+srb2.onclick=()=>srb.click();
+srq.oninput=srView;
+srclose.onclick=()=>srdlg.close();
+srdlg.addEventListener('click',e=>{
+  if(e.target===srdlg){srdlg.close();return}
+  const a=e.target.closest('[data-sf]'),b=e.target.closest('[data-ss]'),g=e.target.closest('[data-go]');
+  if(a){srf.stat=a.dataset.sf;srView()}else if(b){srf.st=b.dataset.ss;srView()}else if(g)goTask(g.dataset.go);
+});
 f.onsubmit=e=>{
   e.preventDefault();
   const title=ti.value.trim();if(!title)return;
   const once=q.rep==='once',any=q.rep==='any',days=q.days.length?[...q.days]:[wdOf(qd())],rp=once||any?undefined:{k:q.rep,days,n:q.n},tp=any?'anytime':once?'todo':'daily';
-  const dt=qd();
+  const dt=qd(),until=(tp==='daily'||tp==='todo')&&q.until?q.until:undefined;
+  if(until&&until<dt){toast(_t('종료일은 시작일보다 빠를 수 없어요'));return}
+  if(q.etime&&!q.time){toast(_t('시작 시간을 먼저 정해 주세요'));return}
+  if(q.etime&&q.time&&q.etime<=q.time){toast(_t('종료 시간은 시작 시간보다 늦어야 해요'));return}
+  const ext={memo:qmemo.value.trim()||undefined,time:tp!=='anytime'&&q.time?q.time:undefined},ext2={...ext,etime:ext.time&&q.etime?q.etime:undefined,rem:ext.time&&q.rem!=null?q.rem:undefined};
   if(editId){
     const t=S.tasks.find(x=>x.id===editId);
-    if(t){const lk=dateLocked();t.title=title;t.stat=q.stat;t.df=q.df;t.type=tp;t.rep=rp;
+    if(t){const lk=dateLocked();t.title=title;t.stat=q.stat;t.df=q.df;t.type=tp;t.rep=rp;delete t.until;delete t.edate;if(until){if(tp==='daily')t.until=until;else if(tp==='todo'&&until>dt)t.edate=until}
+      ['memo','time','etime','rem'].forEach(k=>{if(ext2[k]!==undefined)t[k]=ext2[k];else delete t[k]});
       if(any){if(t.created>todayIso)t.created=todayIso}
       else if(!lk){t.created=dt;t.date=dt}}
     save();resetForm();return;
   }
-  S.tasks.push({id:'t'+Date.now(),title,type:tp,rep:rp,df:q.df,stat:q.stat,created:any&&dt>todayIso?todayIso:dt,date:dt});
+  S.tasks.push({id:'t'+Date.now(),title,type:tp,rep:rp,until:tp==='daily'?until:undefined,edate:tp==='todo'&&until&&until>dt?until:undefined,...ext2,df:q.df,stat:q.stat,created:any&&dt>todayIso?todayIso:dt,date:dt});
   save();resetForm();toast(_t("퀘스트를 추가했어요"));
 };
 
@@ -835,6 +992,50 @@ function checkAch(){
   if(got.length){save();setTimeout(()=>toast(_t('칭호 획득: {a}',{a:got[0]})+(got.length>1?_t(' 외 {n}개',{n:got.length-1}):'')),600)}
 }
 let sttab='sum';
+function setExtra(){
+  const sup='Notification' in window,pm=sup?Notification.permission:'none';
+  const nl=!sup?_t('이 기기는 알림을 지원하지 않아요'):pm==='granted'?_t('알림 허용됨 · 테스트 알림 보내기'):pm==='denied'?_t('알림이 차단돼 있어요 (기기 설정에서 허용해 주세요)'):_t('알림 켜기');
+  return `<h3 class="sgrp" style="margin-top:16px">${_t('알림 설정')}</h3><p class="shint" style="margin:0 0 6px">${_t('시간을 정한 퀘스트는 알림 시간이 되면 알려 줘요. 앱이 열려 있거나 백그라운드에서 실행 중일 때만 울려요.')}</p><div class="brow"><button type="button" data-bk="notif"${!sup||pm==='denied'?' disabled':''}>${nl}</button></div>
+  <h3 class="sgrp" style="margin-top:16px">${_t('캘린더로 내보내기')}</h3><p class="shint" style="margin:0 0 6px">${_t('퀘스트를 .ics 파일로 내보내 구글·애플·아웃룩 캘린더에서 열 수 있어요. 반복, 종료일, 삭제한 날, 시간, 알림이 함께 담겨요. 기한 없는 퀘스트는 포함되지 않아요.')}</p><div class="brow"><button type="button" data-bk="ics">${_t('.ics 내보내기')}</button></div><div class="bmsg" id="icsmsg" aria-live="polite"></div>`;
+}
+const icsDay=['SU','MO','TU','WE','TH','FR','SA'];
+function icsBuild(){
+  const D8=d=>d.replace(/-/g,''),T6=(d,tm)=>D8(d)+'T'+tm.replace(':','')+'00';
+  const E=x=>String(x).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+  const enc=new TextEncoder();
+  const fold=l=>{if(enc.encode(l).length<=73)return l;let out='',cur='',b=0;for(const ch of l){const n=enc.encode(ch).length;if(b+n>(out?72:73)){out+=(out?'\r\n ':'')+cur;cur='';b=0}cur+=ch;b+=n}return out+(out?'\r\n ':'')+cur};
+  const now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Gaming Calendar//KO//','CALSCALE:GREGORIAN','X-WR-CALNAME:'+E(_t('게이밍 캘린더'))];
+  let n=0;
+  S.tasks.forEach(t=>{
+    if(t.type==='anytime')return;
+    let start=t.type==='todo'?(t.date||t.created):t.created;const r=t.rep||{k:'day'},timed=!!t.time;
+    if(t.type==='daily'&&r.k==='week'&&(r.days||[]).length)for(let i=0;i<7&&!(r.days||[]).includes(wdOf(start));i++)start=addDays(start,1);
+    if(t.until&&t.until<start)return;
+    L.push('BEGIN:VEVENT','UID:'+t.id+'@gaming-calendar','DTSTAMP:'+now);
+    if(timed){L.push('DTSTART:'+T6(start,t.time));if(t.edate)L.push('DTEND:'+T6(t.edate,t.etime||t.time));else if(t.etime)L.push('DTEND:'+T6(start,t.etime));else L.push('DURATION:PT30M')}
+    else L.push('DTSTART;VALUE=DATE:'+D8(start),'DTEND;VALUE=DATE:'+D8(addDays(t.edate||start,1)));
+    if(t.type==='daily'){
+      let rr=r.k==='week'?'FREQ=WEEKLY;BYDAY='+(r.days||[]).map(i=>icsDay[i]).join(','):r.k==='every'?'FREQ=DAILY;INTERVAL='+(r.n||2):r.k==='month'?'FREQ=MONTHLY;BYMONTHDAY='+(+t.created.slice(8)):'FREQ=DAILY';
+      if(t.until)rr+=';UNTIL='+(timed?D8(t.until)+'T235959':D8(t.until));
+      L.push('RRULE:'+rr);
+      (t.skip||[]).filter(d=>d>=start).forEach(d=>L.push(timed?'EXDATE:'+T6(d,t.time):'EXDATE;VALUE=DATE:'+D8(d)));
+    }
+    L.push('SUMMARY:'+E(t.title));
+    if(t.memo)L.push('DESCRIPTION:'+E(t.memo));
+    if(t.stat)L.push('CATEGORIES:'+E(_t(t.stat)));
+    if(timed&&t.rem!=null)L.push('BEGIN:VALARM','TRIGGER:'+(t.rem?'-PT'+t.rem+'M':'PT0S'),'ACTION:DISPLAY','DESCRIPTION:'+E(t.title),'END:VALARM');
+    L.push('END:VEVENT');n++;
+  });
+  L.push('END:VCALENDAR');
+  return {text:L.map(fold).join('\r\n')+'\r\n',n};
+}
+async function saveFile(name,data,type){
+  try{
+    if(dlCap){await dlCap.save({filename:name,data});return 'ok'}
+    const u=URL.createObjectURL(new Blob([data],{type})),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return 'ok';
+  }catch(err){return err&&err.code==='declined'?'declined':'fail'}
+}
 function stView(){
   const c=S.ch,sk=streaks(),log=S.log||{spent:0,deaths:0};
   document.querySelectorAll('#ttabs [data-st]').forEach(b=>{const on=b.dataset.st===sttab;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
@@ -865,7 +1066,7 @@ function stView(){
       return `<div class="sitem${ok?'':' lockd'}${on?' on':''}"><div class="st"><b>${a.n}</b><small>${a.d}${ok?' · '+S.ach[a.id].slice(5).replace('-','/')+_t(' 획득'):' · '+Math.min(x,g)+' / '+g}</small></div>${ok?`<button type="button" data-tt="${a.id}">${on?_t("해제"):_t("장착")}</button>`:('<button type="button" disabled>'+_t("잠김")+'</button>')}</div>`}).join('')+'</div>';
   }else if(sttab==='bk'){
     const last=S.lb?(dayDiff(S.lb,todayIso)===0?_t("오늘"):_t('{n}일 전',{n:dayDiff(S.lb,todayIso)})):_t("아직 없음");
-    h=`<div class="bk"><h3 class="sgrp">${_t("언어")}</h3><div class="langrow" role="group" aria-label="Language"><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en">English</button></div><p class="shint" style="margin:16px 0 8px">${_t("기록은 이 브라우저에만 저장돼요. 브라우저 데이터를 지우거나 다른 기기에서 열면 사라지니까 가끔 백업해 두세요. 마지막 백업: ")}<b>${last}</b></p>
+    h=`<div class="bk"><h3 class="sgrp">${_t("언어")}</h3><div class="langrow" role="group" aria-label="Language"><button type="button" data-lang="ko">한국어</button><button type="button" data-lang="en">English</button></div>${setExtra()}<p class="shint" style="margin:16px 0 8px">${_t("기록은 이 브라우저에만 저장돼요. 브라우저 데이터를 지우거나 다른 기기에서 열면 사라지니까 가끔 백업해 두세요. 마지막 백업: ")}<b>${last}</b></p>
       <h3 class="sgrp">${_t("백업하기")}</h3><textarea id="bkout" readonly aria-label="${_t("백업 코드")}"></textarea>
       <div class="brow"><button type="button" data-bk="copy">${_t("복사")}</button><button type="button" data-bk="save">${_t("파일로 저장")}</button></div>
       <h3 class="sgrp" style="margin-top:16px">${_t("복원하기")}</h3><textarea id="bkin" placeholder="${_t("백업 코드를 여기에 붙여넣거나 파일을 불러오세요")}" aria-label="${_t("복원할 백업 코드")}"></textarea>
@@ -900,6 +1101,12 @@ sbody.onclick=async e=>{
   if(a==='cancel'){cf.hidden=true;rs.hidden=true;bmsg('');return}
   if(a==='copy'){const t=document.getElementById('bkout');let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(_){try{t.select();ok=document.execCommand('copy')}catch(__){}}
     if(ok){S.lb=todayIso;save();updDot();bmsg(_t("복사했어요. 메모장 같은 곳에 붙여넣어 보관하세요."))}else bmsg(_t("복사하지 못했어요. 위 글자를 직접 선택해서 복사해 주세요."));return}
+  if(a==='ics'){const im=document.getElementById('icsmsg'),r=icsBuild();if(!r.n){im.textContent=_t('내보낼 퀘스트가 없어요.');return}const res=await saveFile('gaming-calendar.ics',r.text,'text/calendar');im.textContent=res==='ok'?_t('{n}개 퀘스트를 내보냈어요.',{n:r.n}):res==='declined'?_t('저장을 취소했어요.'):_t('파일로 저장하지 못했어요.');return}
+  if(a==='notif'){
+    if(!('Notification' in window))return;
+    if(Notification.permission==='default'){try{await Notification.requestPermission()}catch(_){}stView();return}
+    if(Notification.permission==='granted'){notify(_t('퀘스트 알림'),_t('알림이 잘 동작해요!'))}
+    return}
   if(a==='save'){const name='gaming-calendar-backup-'+todayIso+'.json',data=document.getElementById('bkout').value;
     try{if(dlCap){await dlCap.save({filename:name,data});S.lb=todayIso;save();updDot();bmsg(_t("파일로 저장했어요."))}else{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);S.lb=todayIso;save();updDot();bmsg(_t("저장을 시도했어요. 파일이 안 생기면 \"복사\"를 이용해 주세요."))}}
     catch(err){bmsg(err&&err.code==='declined'?_t("저장을 취소했어요."):_t("파일로 저장하지 못했어요. \"복사\"를 이용해 주세요."))}return}
@@ -961,6 +1168,7 @@ document.querySelector('.stabs').onkeydown=e=>{
 };
 sclose.onclick=()=>shopdlg.close();
 const radar_=document.getElementById('radar');
+setInterval(()=>{try{checkReminders()}catch(e){}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){try{checkReminders()}catch(e){}}});
 /* 언어: 정적 HTML 번역 */
 (function(){
   const lt=(v)=>{const k=v.trim();return k&&EN[k]!=null?v.replace(k,EN[k]):v};
